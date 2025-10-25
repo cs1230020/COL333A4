@@ -62,7 +62,7 @@ public:
     }
 
     int add_child(int new_child_index) {
-        for(int i = 0; i < Children.size(); i++) {
+        for(long unsigned int i = 0; i < Children.size(); i++) {
             if(Children[i] == new_child_index)
                 return 0;
         }
@@ -241,7 +241,7 @@ network read_network(const char* filename) {
             
             // Read CPT values - everything between { and };
             vector<float> cpt;
-            bool reading_cpt = false;
+            // bool reading_cpt = false;
             
             while (getline(myfile, line)) {
                 line = trim(line);
@@ -317,7 +317,7 @@ void write_network(const char* filename, network& BayesNet) {
     }
 
     // Write probability tables
-    outfile << std::fixed << std::setprecision(6); // consistent float formatting
+    outfile << std::fixed << std::setprecision(4); // consistent float formatting
     for (int i = 0; i < N; i++) {
         auto node = BayesNet.get_nth_node(i);
         vector<string> parents = node->get_Parents();
