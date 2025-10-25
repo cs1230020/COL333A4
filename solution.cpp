@@ -14,15 +14,24 @@ using namespace std;
 
 const double SMOOTHING = 0.5;  // Laplace smoothing parameter
 
+// NEW STRUCTURES: Parent-child relationships (MOVED TO TOP)
+struct NetworkStructure {
+    vector<vector<int>> children;        // children[i] = list of children of node i
+    vector<vector<int>> parent_indices;  // parent_indices[i] = indices of parents of node i
+};
+
+// Forward declarations
 void add_complete_record_counts(network& net, 
-                                const vector<string>& record,
-                                vector<map<vector<int>, vector<double>>>& counts,
+                                const vector<int>& record,  
+                                vector<vector<double>>& counts,
                                 map<string, int>& name_to_idx,
                                 double weight);
 vector<double> infer_missing_variable(network& net, 
-                                       vector<string>& record,
+                                       vector<int>& record, 
                                        int missing_idx,
-                                       map<string, int>& name_to_idx);
+                                       map<string, int>& name_to_idx,
+                                       const NetworkStructure& structure);
+
 // ==================== HELPER FUNCTIONS ====================
 
 // Create mapping from variable name to index
@@ -35,14 +44,53 @@ map<string, int> create_name_to_index_map(network& net) {
     return name_to_idx;
 }
 
-// Read data from file
-vector<vector<string>> read_data(const string& filename, network& net) {
-    vector<vector<string>> data;
+// NEW FUNCTION: Create value-to-integer mappings for all nodes
+vector<map<string, int>> create_value_to_int_maps(network& net) {
+    vector<map<string, int>> value_to_int_maps(net.netSize());
+    for (int i = 0; i < net.netSize(); i++) {
+        auto node = net.get_nth_node(i);
+        vector<string> values = node->get_values();
+        for (int v = 0; v < (int)values.size(); v++) {
+            value_to_int_maps[i][values[v]] = v;
+        }
+    }
+    return value_to_int_maps;
+}
+
+// NEW FUNCTION: Pre-compute network structure
+NetworkStructure precompute_network_structure(network& net, map<string, int>& name_to_idx) {
+    NetworkStructure structure;
+    int n = net.netSize();
+    
+    structure.children.resize(n);
+    structure.parent_indices.resize(n);
+    
+    for (int i = 0; i < n; i++) {
+        auto node = net.get_nth_node(i);
+        vector<string> parents = node->get_Parents();
+        
+        // Store parent indices
+        for (const string& parent_name : parents) {
+            int parent_idx = name_to_idx[parent_name];
+            structure.parent_indices[i].push_back(parent_idx);
+            
+            // Add this node as a child of the parent
+            structure.children[parent_idx].push_back(i);
+        }
+    }
+    
+    return structure;
+}
+
+// Read data from file and convert to integers
+vector<vector<int>> read_data(const string& filename, network& net,
+                               const vector<map<string, int>>& value_to_int_maps) {
+    vector<vector<int>> int_data;
     ifstream file(filename);
     
     if (!file.is_open()) {
         cerr << "Error: Cannot open " << filename << endl;
-        return data;
+        return int_data;
     }
     
     string line;
@@ -52,18 +100,17 @@ vector<vector<string>> read_data(const string& filename, network& net) {
         
         // Trim whitespace
         size_t first = line.find_first_not_of(" \t\r\n");
-        if (first == string::npos) continue;  // Empty line
+        if (first == string::npos) continue;
         size_t last = line.find_last_not_of(" \t\r\n");
         line = line.substr(first, (last - first + 1));
         
         if (line.empty()) continue;
         
-        vector<string> record;
+        vector<string> string_record;
         size_t pos = 0;
         
         // Parse each field
         while (pos < line.length()) {
-            // Skip whitespace and commas
             while (pos < line.length() && (line[pos] == ' ' || line[pos] == ',' || line[pos] == '\t')) {
                 pos++;
             }
@@ -72,251 +119,132 @@ vector<vector<string>> read_data(const string& filename, network& net) {
             
             string value;
             
-            // Check if value is quoted
             if (line[pos] == '"') {
-                pos++;  // Skip opening quote
+                pos++;
                 while (pos < line.length() && line[pos] != '"') {
                     value += line[pos++];
                 }
-                if (pos < line.length()) pos++;  // Skip closing quote
+                if (pos < line.length()) pos++;
             } else {
-                // Unquoted value - read until space or comma
                 while (pos < line.length() && line[pos] != ' ' && line[pos] != ',' && line[pos] != '\t') {
                     value += line[pos++];
                 }
             }
             
             if (!value.empty()) {
-                record.push_back(value);
+                string_record.push_back(value);
             }
         }
         
-        // Validate record size
-        if (record.size() == (size_t)net.netSize()) {
-            data.push_back(record);
-        } else if (!record.empty()) {
-            cerr << "Warning line " << line_num << ": Got " << record.size() 
-                 << " fields, expected " << net.netSize() << endl;
-            if (line_num <= 3) {  // Show first few lines for debugging
-                cerr << "  Line content: " << line << endl;
+        // Convert string record to integer record
+        if (string_record.size() == (size_t)net.netSize()) {
+            vector<int> int_record(net.netSize());
+            for (int i = 0; i < net.netSize(); i++) {
+                if (string_record[i] == "?") {
+                    int_record[i] = -1;
+                } else {
+                    int_record[i] = value_to_int_maps[i].at(string_record[i]);
+                }
+            }
+            int_data.push_back(int_record);
+        } else if (!string_record.empty()) {
+            if (line_num <= 3) {
+                cerr << "Warning line " << line_num << ": Got " << string_record.size() 
+                     << " fields, expected " << net.netSize() << endl;
             }
         }
     }
     
     file.close();
     
-    if (data.empty()) {
+    if (int_data.empty()) {
         cerr << "ERROR: No valid records loaded from " << filename << "!" << endl;
-        cerr << "Check if file exists and format is correct." << endl;
     }
     
-    return data;
+    return int_data;
 }
 
 // ==================== INITIALIZATION ====================
+void initialize_CPTs(network& net, 
+                     const vector<vector<int>>& data,
+                     map<string, int>& name_to_idx,
+                     const NetworkStructure& structure) {  // ADD structure parameter
 
-void initialize_CPTs(network& net, const vector<vector<string>>& data, 
-                     map<string, int>& name_to_idx) {
-    
-    
-    // PHASE 1: Initialize from complete records only
-    vector<map<vector<int>, vector<double>>> counts(net.netSize());
-    
+    cout << "Initializing CPTs from complete records..." << flush;
+
+    // STEP 1: Count from complete records only
+    vector<vector<double>> counts(net.netSize());
+    int complete_record_count = 0;
+    for (int i = 0; i < net.netSize(); i++) {
+        int cpt_size = net.get_nth_node(i)->get_CPT().size();
+        counts[i].resize(cpt_size, 0.0);
+    }
+
     for (const auto& record : data) {
         bool is_complete = true;
-        for (const auto& val : record) {
-            if (val == "?") {
+        for (int val : record) {
+            if (val == -1) {
                 is_complete = false;
                 break;
             }
         }
-        
+
         if (is_complete) {
+            complete_record_count++;
+            // Use your existing helper function to add counts for this record
             add_complete_record_counts(net, record, counts, name_to_idx, 1.0);
         }
     }
-    
-    // Convert counts to initial probabilities
+    cout << " (" << complete_record_count << " complete records)" << endl;
+
+
+    // STEP 2: Convert counts to initial probabilities (M-Step logic)
     for (int i = 0; i < net.netSize(); i++) {
         auto node = net.get_nth_node(i);
         int n_values = node->get_nvalues();
         vector<string> parents = node->get_Parents();
-        
-        int num_configs = 1;
-        for (const string& parent_name : parents) {
-            auto parent_node = net.search_node(parent_name);
-            num_configs *= parent_node->get_nvalues();
-        }
-        
-        int cpt_size = n_values * num_configs;
-        vector<float> cpt(cpt_size);
-        
-        for (int config = 0; config < num_configs; config++) {
-            int cpt_base = config * n_values;
-            
-            // Convert config index to parent values
-            vector<int> parent_config;
-            int temp = config;
-            for (int p = parents.size() - 1; p >= 0; p--) {
-                auto parent_node = net.search_node(parents[p]);
-                int parent_nvalues = parent_node->get_nvalues();
-                parent_config.insert(parent_config.begin(), temp % parent_nvalues);
-                temp /= parent_nvalues;
-            }
-            
-            // Get counts or use smoothing
-            double total = SMOOTHING * n_values;
-            vector<double> value_counts(n_values, SMOOTHING);
-            
-            if (counts[i].find(parent_config) != counts[i].end()) {
-                for (int v = 0; v < n_values; v++) {
-                    value_counts[v] += counts[i][parent_config][v];
-                    total += counts[i][parent_config][v];
-                }
-            }
-            
-            // Normalize
-            for (int v = 0; v < n_values; v++) {
-                cpt[cpt_base + v] = value_counts[v] / total;
-            }
-        }
-        
-        node->set_CPT(cpt);
-    }
-    
-    // PHASE 2: Refine with incomplete records (mini EM)
-    cout << "Refining initialization with incomplete records..." << flush;
-    
-    const int INIT_ITERATIONS = 3;  // Just a few iterations
-    
-    for (int iter = 0; iter < INIT_ITERATIONS; iter++) {
-        // E-step on incomplete records only
-        vector<map<vector<int>, vector<double>>> incomplete_counts(net.netSize());
-        
-        int incomplete_count = 0;
-        for (const auto& record : data) {
-            // Find if incomplete
-            int missing_idx = -1;
-            for (size_t i = 0; i < record.size(); i++) {
-                if (record[i] == "?") {
-                    missing_idx = i;
-                    break;
-                }
-            }
-            
-            if (missing_idx != -1) {
-                // Process incomplete record
-                incomplete_count++;
-                vector<string> record_copy = record;
-                vector<double> posteriors = infer_missing_variable(net, record_copy,
-                                                                   missing_idx, 
-                                                                   name_to_idx);
-                
-                auto missing_node = net.get_nth_node(missing_idx);
-                vector<string> possible_values = missing_node->get_values();
-                
-                for (size_t v = 0; v < possible_values.size(); v++) {
-                    vector<string> complete_record = record;
-                    complete_record[missing_idx] = possible_values[v];
-                    
-                    double weight = posteriors[v];
-                    add_complete_record_counts(net, complete_record, 
-                                              incomplete_counts, name_to_idx, weight);
-                }
-            }
-        }
-        
-        // M-step: Update CPTs with both complete and incomplete counts
-        for (int i = 0; i < net.netSize(); i++) {
-            auto node = net.get_nth_node(i);
-            int n_values = node->get_nvalues();
-            vector<string> parents = node->get_Parents();
-            
-            int num_configs = 1;
+
+        int num_parent_configs = 1;
+        if (!parents.empty()) {
             for (const string& parent_name : parents) {
                 auto parent_node = net.search_node(parent_name);
-                num_configs *= parent_node->get_nvalues();
+                num_parent_configs *= parent_node->get_nvalues();
             }
-            
-            int cpt_size = n_values * num_configs;
-            vector<float> new_cpt(cpt_size);
-            
-            // Start with smoothing
-            for (int j = 0; j < cpt_size; j++) {
-                new_cpt[j] = SMOOTHING;
-            }
-            
-            // Add counts from complete records (already processed)
-            for (const auto& entry : counts[i]) {
-                vector<int> parent_config = entry.first;
-                vector<double> value_counts = entry.second;
-                
-                int config_linear_idx = 0;
-                int multiplier = 1;
-                for (int p = parent_config.size() - 1; p >= 0; p--) {
-                    config_linear_idx += parent_config[p] * multiplier;
-                    multiplier *= net.search_node(parents[p])->get_nvalues();
-                }
-                
-                int cpt_base = config_linear_idx * n_values;
-                for (int v = 0; v < n_values; v++) {
-                    new_cpt[cpt_base + v] += value_counts[v];
-                }
-            }
-            
-            // Add counts from incomplete records
-            for (const auto& entry : incomplete_counts[i]) {
-                vector<int> parent_config = entry.first;
-                vector<double> value_counts = entry.second;
-                
-                int config_linear_idx = 0;
-                int multiplier = 1;
-                for (int p = parent_config.size() - 1; p >= 0; p--) {
-                    config_linear_idx += parent_config[p] * multiplier;
-                    multiplier *= net.search_node(parents[p])->get_nvalues();
-                }
-                
-                int cpt_base = config_linear_idx * n_values;
-                for (int v = 0; v < n_values; v++) {
-                    new_cpt[cpt_base + v] += value_counts[v];
-                }
-            }
-            
-            // Normalize
-            for (int config = 0; config < num_configs; config++) {
-                int cpt_base = config * n_values;
-                double total = 0.0;
-                
-                for (int v = 0; v < n_values; v++) {
-                    total += new_cpt[cpt_base + v];
-                }
-                
-                if (total > 0) {
-                    for (int v = 0; v < n_values; v++) {
-                        new_cpt[cpt_base + v] /= total;
-                    }
-                } else {
-                    for (int v = 0; v < n_values; v++) {
-                        new_cpt[cpt_base + v] = 1.0 / n_values;
-                    }
-                }
-            }
-            
-            node->set_CPT(new_cpt);
         }
-        
-        if (iter == 0) {
-            cout << " (" << incomplete_count << " incomplete records)" << flush;
-        }
-    }
-    
-    cout << " Done!" << endl;
-}
 
+        int cpt_size = n_values * num_parent_configs;
+        vector<float> new_cpt(cpt_size);
+
+        // For each parent configuration, normalize the counts
+        for (int config = 0; config < num_parent_configs; config++) {
+            int cpt_base_index = config * n_values;
+            double total_for_config = 0.0;
+
+            // First pass: Add smoothing and calculate the total
+            for (int v = 0; v < n_values; v++) {
+                // Get the count and add smoothing
+                double smoothed_count = counts[i][cpt_base_index + v] + SMOOTHING;
+                new_cpt[cpt_base_index + v] = smoothed_count;
+                total_for_config += smoothed_count;
+            }
+
+            // Second pass: Normalize to get probabilities
+            if (total_for_config > 0) {
+                for (int v = 0; v < n_values; v++) {
+                    new_cpt[cpt_base_index + v] /= total_for_config;
+                }
+            } else { // Should not happen with smoothing > 0, but good for safety
+                 for (int v = 0; v < n_values; v++) {
+                    new_cpt[cpt_base_index + v] = 1.0 / n_values;
+                }
+            }
+        }
+        node->set_CPT(new_cpt);
+    }
+}
 // ==================== CPT INDEXING ====================
 
-// Get CPT index for a given record and node
-int get_cpt_index(Graph_Node* node, const vector<string>& record, 
+int get_cpt_index(Graph_Node* node, const vector<int>& record,
                   network& net, map<string, int>& name_to_idx) {
     vector<string> parents = node->get_Parents();
     int n_values = node->get_nvalues();
@@ -325,25 +253,15 @@ int get_cpt_index(Graph_Node* node, const vector<string>& record,
         return 0;
     }
     
-    // Calculate parent configuration index (row-major)
     int config_idx = 0;
     int multiplier = 1;
     
     for (int p = parents.size() - 1; p >= 0; p--) {
         string parent_name = parents[p];
         int parent_idx = name_to_idx[parent_name];
-        auto parent_node = net.search_node(parent_name);  // Changed to search_node
+        auto parent_node = net.search_node(parent_name);
         
-        string parent_value = record[parent_idx];
-        vector<string> parent_values = parent_node->get_values();
-        
-        int value_idx = 0;
-        for (size_t v = 0; v < parent_values.size(); v++) {
-            if (parent_values[v] == parent_value) {
-                value_idx = v;
-                break;
-            }
-        }
+        int value_idx = record[parent_idx];
         
         config_idx += value_idx * multiplier;
         multiplier *= parent_node->get_nvalues();
@@ -352,9 +270,8 @@ int get_cpt_index(Graph_Node* node, const vector<string>& record,
     return config_idx * n_values;
 }
 
-// Get probability from CPT
 double get_probability(Graph_Node* node, int value_idx, 
-                       const vector<string>& record, 
+                       const vector<int>& record,
                        network& net, map<string, int>& name_to_idx) {
     vector<float> cpt = node->get_CPT();
     int cpt_base = get_cpt_index(node, record, net, name_to_idx);
@@ -363,61 +280,20 @@ double get_probability(Graph_Node* node, int value_idx,
 
 // ==================== INFERENCE ====================
 
-// Compute joint probability of a complete assignment
-double compute_joint_probability(network& net, vector<string>& assignment,
-                                  map<string, int>& name_to_idx) {
-    double prob = 1.0;
-    
-    for (int i = 0; i < net.netSize(); i++) {
-        auto node_iter = net.get_nth_node(i);
-        Graph_Node* node = &(*node_iter);  // Convert iterator to pointer
-        vector<string> values = node->get_values();
-        
-        string value = assignment[i];
-        int value_idx = 0;
-        for (size_t v = 0; v < values.size(); v++) {
-            if (values[v] == value) {
-                value_idx = v;
-                break;
-            }
-        }
-        
-        double local_prob = get_probability(node, value_idx, assignment, 
-                                            net, name_to_idx);
-        prob *= local_prob;
-        
-        if (prob < 1e-300) {
-            return 1e-300;
-        }
-    }
-    
-    return prob;
-}
-
-// Compute joint probability in log space (MORE STABLE VERSION)
-double compute_joint_log_probability(network& net, vector<string>& assignment,
+double compute_joint_log_probability(network& net, vector<int>& assignment,
                                       map<string, int>& name_to_idx) {
     double log_prob = 0.0;
-    const double MIN_PROB = 1e-10;  // Higher than 1e-300 for better stability
+    const double MIN_PROB = 1e-10;
     
     for (int i = 0; i < net.netSize(); i++) {
         auto node_iter = net.get_nth_node(i);
         Graph_Node* node = &(*node_iter);
-        vector<string> values = node->get_values();
         
-        string value = assignment[i];
-        int value_idx = 0;
-        for (size_t v = 0; v < values.size(); v++) {
-            if (values[v] == value) {
-                value_idx = v;
-                break;
-            }
-        }
+        int value_idx = assignment[i];
         
         double local_prob = get_probability(node, value_idx, assignment, 
                                             net, name_to_idx);
         
-        // Clamp to minimum probability
         if (local_prob < MIN_PROB) local_prob = MIN_PROB;
         log_prob += log(local_prob);
     }
@@ -425,22 +301,18 @@ double compute_joint_log_probability(network& net, vector<string>& assignment,
     return log_prob;
 }
 
-// IMPROVED log-sum-exp with better numerical stability
 double log_sum_exp(const vector<double>& log_values) {
     if (log_values.empty()) return -INFINITY;
     
-    // Find maximum
     double max_val = *max_element(log_values.begin(), log_values.end());
     
-    // Handle case where all values are -infinity
     if (isinf(max_val) && max_val < 0) {
         return -INFINITY;
     }
     
-    // Compute log(sum(exp(x - max)))
     double sum = 0.0;
     for (double log_val : log_values) {
-        if (!isinf(log_val)) {  // Skip -infinity values
+        if (!isinf(log_val)) {
             sum += exp(log_val - max_val);
         }
     }
@@ -448,44 +320,83 @@ double log_sum_exp(const vector<double>& log_values) {
     return max_val + log(sum);
 }
 
-// IMPROVED inference with better numerical stability
+// OPTIMIZED inference - only recompute affected nodes
 vector<double> infer_missing_variable(network& net, 
-                                       vector<string>& record,
+                                       vector<int>& record,
                                        int missing_idx,
-                                       map<string, int>& name_to_idx) {
+                                       map<string, int>& name_to_idx,
+                                       const NetworkStructure& structure) {
     auto missing_node = net.get_nth_node(missing_idx);
-    vector<string> possible_values = missing_node->get_values();
-    int n_values = possible_values.size();
+    int n_values = missing_node->get_nvalues();
     
     vector<double> log_probabilities(n_values);
     
-    // Compute log P(missing_var = v, observed) for each value
-    for (int v = 0; v < n_values; v++) {
-        vector<string> complete_record = record;
-        complete_record[missing_idx] = possible_values[v];
+    // OPTIMIZATION: Compute log-prob of nodes NOT affected by missing variable
+    double log_prob_fixed = 0.0;
+    const double MIN_PROB = 1e-10;
+    
+    for (int i = 0; i < net.netSize(); i++) {
+        if (i == missing_idx) continue;
         
-        log_probabilities[v] = compute_joint_log_probability(net, complete_record, 
-                                                              name_to_idx);
+        bool is_child = false;
+        for (int child_idx : structure.children[missing_idx]) {
+            if (i == child_idx) {
+                is_child = true;
+                break;
+            }
+        }
+        if (is_child) continue;
+        
+        auto node_iter = net.get_nth_node(i);
+        Graph_Node* node = &(*node_iter);
+        int value_idx = record[i];
+        
+        double local_prob = get_probability(node, value_idx, record, net, name_to_idx);
+        if (local_prob < MIN_PROB) local_prob = MIN_PROB;
+        log_prob_fixed += log(local_prob);
     }
     
-    // Compute log P(observed) = log(sum_v P(missing_var=v, observed))
+    // Compute varying part for each possible value
+    for (int v = 0; v < n_values; v++) {
+        vector<int> complete_record = record;
+        complete_record[missing_idx] = v;
+        
+        double log_prob_varying = 0.0;
+        
+        // 1. Missing variable itself
+        auto missing_node_iter = net.get_nth_node(missing_idx);
+        Graph_Node* missing_node_ptr = &(*missing_node_iter);
+        double prob_missing = get_probability(missing_node_ptr, v, complete_record, 
+                                              net, name_to_idx);
+        if (prob_missing < MIN_PROB) prob_missing = MIN_PROB;
+        log_prob_varying += log(prob_missing);
+        
+        // 2. All children
+        for (int child_idx : structure.children[missing_idx]) {
+            auto child_node_iter = net.get_nth_node(child_idx);
+            Graph_Node* child_node = &(*child_node_iter);
+            int child_value_idx = record[child_idx];
+            
+            double prob_child = get_probability(child_node, child_value_idx, 
+                                               complete_record, net, name_to_idx);
+            if (prob_child < MIN_PROB) prob_child = MIN_PROB;
+            log_prob_varying += log(prob_child);
+        }
+        
+        log_probabilities[v] = log_prob_fixed + log_prob_varying;
+    }
+    
     double log_normalizer = log_sum_exp(log_probabilities);
     
-    // Compute normalized probabilities in log space
     vector<double> probabilities(n_values);
-    
     for (int v = 0; v < n_values; v++) {
-        // P(missing_var=v | observed) = P(missing_var=v, observed) / P(observed)
-        // In log space: log(P) = log(joint) - log(normalizer)
         double log_prob = log_probabilities[v] - log_normalizer;
         probabilities[v] = exp(log_prob);
         
-        // Clamp to valid range
-        if (probabilities[v] < 1e-10) probabilities[v] = 1e-10;
+        if (probabilities[v] < MIN_PROB) probabilities[v] = MIN_PROB;
         if (probabilities[v] > 1.0) probabilities[v] = 1.0;
     }
     
-    // Final normalization (safety check)
     double sum = 0.0;
     for (int v = 0; v < n_values; v++) {
         sum += probabilities[v];
@@ -503,85 +414,57 @@ vector<double> infer_missing_variable(network& net,
 // ==================== E-STEP ====================
 
 void add_complete_record_counts(network& net, 
-                                const vector<string>& record,
-                                vector<map<vector<int>, vector<double>>>& counts,
+                                const vector<int>& record,
+                                vector<vector<double>>& counts,
                                 map<string, int>& name_to_idx,
                                 double weight) {
     for (int i = 0; i < net.netSize(); i++) {
-        auto node = net.get_nth_node(i);
-        vector<string> values = node->get_values();
-        vector<string> parents = node->get_Parents();
+        auto node_iter = net.get_nth_node(i);
+        Graph_Node* node = &(*node_iter);
+        int value_idx = record[i];
         
-        // Find value index
-        string value = record[i];
-        int value_idx = 0;
-        for (size_t v = 0; v < values.size(); v++) {
-            if (values[v] == value) {
-                value_idx = v;
-                break;
-            }
-        }
+        int cpt_base = get_cpt_index(node, record, net, name_to_idx);
         
-        // Get parent configuration
-        vector<int> parent_config;
-        for (const string& parent_name : parents) {
-            int parent_idx = name_to_idx[parent_name];
-            auto parent_node = net.search_node(parent_name);  // Changed to search_node
-            string parent_value = record[parent_idx];
-            vector<string> parent_values = parent_node->get_values();
-            
-            int parent_value_idx = 0;
-            for (size_t pv = 0; pv < parent_values.size(); pv++) {
-                if (parent_values[pv] == parent_value) {
-                    parent_value_idx = pv;
-                    break;
-                }
-            }
-            parent_config.push_back(parent_value_idx);
-        }
-        
-        // Add count
-        if (counts[i].find(parent_config) == counts[i].end()) {
-            counts[i][parent_config] = vector<double>(values.size(), 0.0);
-        }
-        counts[i][parent_config][value_idx] += weight;
+        counts[i][cpt_base + value_idx] += weight;
     }
 }
 
-void e_step(network& net, const vector<vector<string>>& data,
-            vector<map<vector<int>, vector<double>>>& expected_counts,
-            map<string, int>& name_to_idx) {
+void e_step(network& net, const vector<vector<int>>& data,
+            vector<vector<double>>& expected_counts,
+            map<string, int>& name_to_idx,
+            const NetworkStructure& structure) {
     
-    expected_counts.clear();
     expected_counts.resize(net.netSize());
+    for (int i = 0; i < net.netSize(); i++) {
+        int cpt_size = net.get_nth_node(i)->get_CPT().size();
+        expected_counts[i].assign(cpt_size, 0.0);
+    }
     
     for (const auto& record : data) {
-        // Find missing value
         int missing_idx = -1;
         for (size_t i = 0; i < record.size(); i++) {
-            if (record[i] == "?") {
+            if (record[i] == -1) {
                 missing_idx = i;
                 break;
             }
         }
         
         if (missing_idx == -1) {
-            // Complete record
             add_complete_record_counts(net, record, expected_counts, 
                                        name_to_idx, 1.0);
         } else {
-            // Incomplete record
-            vector<string> record_copy = record;
+            vector<int> record_copy = record;
             vector<double> posteriors = infer_missing_variable(net, record_copy,
                                                                missing_idx, 
-                                                               name_to_idx);
+                                                               name_to_idx,
+                                                               structure);
             
             auto missing_node = net.get_nth_node(missing_idx);
-            vector<string> possible_values = missing_node->get_values();
+            int n_values = missing_node->get_nvalues();
             
-            for (size_t v = 0; v < possible_values.size(); v++) {
-                vector<string> complete_record = record;
-                complete_record[missing_idx] = possible_values[v];
+            for (int v = 0; v < n_values; v++) {
+                vector<int> complete_record = record;
+                complete_record[missing_idx] = v;
                 
                 double weight = posteriors[v];
                 add_complete_record_counts(net, complete_record, 
@@ -594,15 +477,13 @@ void e_step(network& net, const vector<vector<string>>& data,
 // ==================== M-STEP ====================
 
 void m_step(network& net, 
-            const vector<map<vector<int>, vector<double>>>& expected_counts) {
-    
+            const vector<vector<double>>& expected_counts) {
     
     for (int i = 0; i < net.netSize(); i++) {
         auto node = net.get_nth_node(i);
         int n_values = node->get_nvalues();
         vector<string> parents = node->get_Parents();
         
-        // Calculate total number of parent configurations
         int num_configs = 1;
         for (const string& parent_name : parents) {
             auto parent_node = net.search_node(parent_name);
@@ -612,35 +493,10 @@ void m_step(network& net,
         int cpt_size = n_values * num_configs;
         vector<float> new_cpt(cpt_size);
         
-        // Initialize all CPT entries with smoothing
-        for (int j = 0; j < cpt_size; j += n_values) {
-            for (int k = 0; k < n_values; k++) {
-                new_cpt[j + k] = SMOOTHING;  // Start with pseudocount
-            }
+        for (int j = 0; j < cpt_size; j++) {
+            new_cpt[j] = SMOOTHING + expected_counts[i][j];
         }
         
-        // Add observed counts
-        for (const auto& entry : expected_counts[i]) {
-            vector<int> parent_config = entry.first;
-            vector<double> value_counts = entry.second;
-            
-            // Compute CPT index
-            int config_linear_idx = 0;
-            int multiplier = 1;
-            for (int p = parent_config.size() - 1; p >= 0; p--) {
-                config_linear_idx += parent_config[p] * multiplier;
-                multiplier *= net.search_node(parents[p])->get_nvalues();
-            }
-            
-            int cpt_base = config_linear_idx * n_values;
-            
-            // Add counts
-            for (int v = 0; v < n_values; v++) {
-                new_cpt[cpt_base + v] += value_counts[v];
-            }
-        }
-        
-        // Normalize each parent configuration
         for (int config = 0; config < num_configs; config++) {
             int cpt_base = config * n_values;
             double total = 0.0;
@@ -667,34 +523,32 @@ void m_step(network& net,
 // ==================== MAIN EM LOOP ====================
 
 void learn_parameters(network& net, const string& datafile) {
-    vector<vector<string>> data = read_data(datafile, net);
     map<string, int> name_to_idx = create_name_to_index_map(net);
+    NetworkStructure structure = precompute_network_structure(net, name_to_idx);  // COMPUTE ONCE
+    vector<map<string, int>> value_to_int_maps = create_value_to_int_maps(net);
+    
+    vector<vector<int>> data = read_data(datafile, net, value_to_int_maps);
     
     cout << "Loaded " << data.size() << " records" << endl;
     
-    // Better initialization from complete records
-    initialize_CPTs(net, data, name_to_idx);
+    initialize_CPTs(net, data, name_to_idx, structure);  // PASS structure
     
-    const int MAX_ITERATIONS = 100;  // Increased
-    const double CONVERGENCE_THRESHOLD = 1e-6;  // Stricter
+    const int MAX_ITERATIONS = 100;
+    const double CONVERGENCE_THRESHOLD = 1e-4;
     
     for (int iter = 0; iter < MAX_ITERATIONS; iter++) {
         cout << "Iteration " << iter + 1 << "..." << flush;
         
-        // Store old CPTs
         vector<vector<float>> old_cpts;
         for (int i = 0; i < net.netSize(); i++) {
             old_cpts.push_back(net.get_nth_node(i)->get_CPT());
         }
         
-        // E-STEP
-        vector<map<vector<int>, vector<double>>> expected_counts;
-        e_step(net, data, expected_counts, name_to_idx);
+        vector<vector<double>> expected_counts;
+        e_step(net, data, expected_counts, name_to_idx, structure);  // PASS structure
         
-        // M-STEP
         m_step(net, expected_counts);
         
-        // Check convergence
         double max_change = 0.0;
         for (int i = 0; i < net.netSize(); i++) {
             vector<float> new_cpt = net.get_nth_node(i)->get_CPT();
@@ -726,14 +580,11 @@ int main(int argc, char* argv[]) {
     
     cout << "=== Bayesian Network Parameter Learning ===" << endl;
     
-    // Read network
-    network BayesNet = read_network(bifFile.c_str());  // Convert string to const char*
+    network BayesNet = read_network(bifFile.c_str());
     cout << "Network loaded: " << BayesNet.netSize() << " nodes" << endl;
     
-    // Learn parameters
     learn_parameters(BayesNet, dataFile);
     
-    // Write output
     write_network("solved_hailfinder.bif", BayesNet);
     cout << "\nOutput written to solved_hailfinder.bif" << endl;
     
