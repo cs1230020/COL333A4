@@ -114,24 +114,43 @@ public:
         return record;
     }
     
-    // MODIFIED: Generate record with realistic missing patterns
+    // FIXED: Generate record with realistic missing patterns
     vector<string> generate_record(double base_missing_prob = 0.1) {
         vector<string> record = generate_complete_record();
         
-        // Try each variable with its specific missing probability
+        // Decide if this record should have a missing value
+        if (uniform_dist(rng) >= base_missing_prob) {
+            return record;  // Complete record
+        }
+        
+        // This record will have a missing value - choose which variable
+        // Use variable-specific weights to determine which one
+        vector<double> weights(net.netSize());
+        double total_weight = 0.0;
+        
         for (int i = 0; i < net.netSize(); i++) {
             auto node = net.get_nth_node(i);
             string var_name = node->get_name();
             
-            // Use variable-specific probability if available
-            double missing_prob = base_missing_prob;
+            // Use variable-specific weight, or 1.0 if not specified
+            double weight = 1.0;
             if (variable_missing_probs.count(var_name)) {
-                missing_prob = variable_missing_probs[var_name];
+                weight = variable_missing_probs[var_name] * 10.0;  // Scale up for better distribution
             }
             
-            if (uniform_dist(rng) < missing_prob) {
+            weights[i] = weight;
+            total_weight += weight;
+        }
+        
+        // Choose which variable to make missing (weighted random)
+        double r = uniform_dist(rng) * total_weight;
+        double cumsum = 0.0;
+        
+        for (int i = 0; i < net.netSize(); i++) {
+            cumsum += weights[i];
+            if (r <= cumsum) {
                 record[i] = "?";
-                break;  // Only one missing value per record
+                break;
             }
         }
         
@@ -253,20 +272,25 @@ public:
             
             if (accept) {
                 // Add missing values with realistic pattern
-                if (uniform_dist(rng) < 0.15) {
+                if (uniform_dist(rng) < 0.15) {  // 15% of records have missing data
+                    // Choose a random variable (weighted by difficulty)
+                    double r = uniform_dist(rng);
+                    
                     for (int i = 0; i < net.netSize(); i++) {
                         auto node = net.get_nth_node(i);
                         string var_name = node->get_name();
                         
-                        double missing_prob = 0.1;
+                        double threshold = 1.0 / net.netSize();  // Default: uniform
                         if (variable_missing_probs.count(var_name)) {
-                            missing_prob = variable_missing_probs[var_name];
+                            threshold = variable_missing_probs[var_name] / 2.0;  // More likely to be missing
                         }
                         
-                        if (uniform_dist(rng) < missing_prob) {
+                        if (r < threshold) {
                             record[i] = "?";
                             break;
                         }
+                        
+                        r -= threshold;  // Accumulate thresholds
                     }
                 }
                 

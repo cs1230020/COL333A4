@@ -44,9 +44,9 @@ $(TC_LARGE): $(GENERATOR)
 $(TC_EXTREME): $(GENERATOR)
 	./$(GENERATOR) -n 10000 -e -o $(TC_EXTREME)
 
-# Generate a dataset with high missing rate (10k records, 30% missing)
+# Generate a dataset with high missing rate (10k records, 70% missing)
 $(TC_HIGH_MISSING): $(GENERATOR)
-	./$(GENERATOR) -n 10000 -m 0.3 -o $(TC_HIGH_MISSING)
+	./$(GENERATOR) -n 10000 -m 0.95 -o $(TC_HIGH_MISSING)
 
 # Target to generate all test cases at once
 testcases: $(TC_SMALL) $(TC_LARGE) $(TC_EXTREME) $(TC_HIGH_MISSING)
