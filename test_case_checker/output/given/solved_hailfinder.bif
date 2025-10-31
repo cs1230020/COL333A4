@@ -1,0 +1,1423 @@
+// Bayesian Network
+
+variable N0_7muVerMo {
+  type discrete [ 4 ] = { StrongUp, WeakUp, Neutral, Down };
+}
+variable SubjVertMo {
+  type discrete [ 4 ] = { StronUp, WeakUp, Neutral, Down };
+}
+variable QGVertMotion {
+  type discrete [ 4 ] = { StrongUp, WeakUp, Neutral, Down };
+}
+variable CombVerMo {
+  type discrete [ 4 ] = { StrongUp, WeakUp, Neutral, Down };
+}
+variable AreaMeso_ALS {
+  type discrete [ 4 ] = { StrongUp, WeakUp, Neutral, Down };
+}
+variable SatContMoist {
+  type discrete [ 4 ] = { VeryWet, Wet, Neutral, Dry };
+}
+variable RaoContMoist {
+  type discrete [ 4 ] = { VeryWet, Wet, Neutral, Dry };
+}
+variable CombMoisture {
+  type discrete [ 4 ] = { VeryWet, Wet, Neutral, Dry };
+}
+variable AreaMoDryAir {
+  type discrete [ 4 ] = { VeryWet, Wet, Neutral, Dry };
+}
+variable VISCloudCov {
+  type discrete [ 3 ] = { Cloudy, PC, Clear };
+}
+variable IRCloudCover {
+  type discrete [ 3 ] = { Cloudy, PC, Clear };
+}
+variable CombClouds {
+  type discrete [ 3 ] = { Cloudy, PC, Clear };
+}
+variable CldShadeOth {
+  type discrete [ 3 ] = { Cloudy, PC, Clear };
+}
+variable AMInstabMt {
+  type discrete [ 3 ] = { None, Weak, Strong };
+}
+variable InsInMt {
+  type discrete [ 3 ] = { None, Weak, Strong };
+}
+variable WndHodograph {
+  type discrete [ 4 ] = { DCVZFavor, StrongWest, Westerly, Other };
+}
+variable OutflowFrMt {
+  type discrete [ 3 ] = { None, Weak, Strong };
+}
+variable MorningBound {
+  type discrete [ 3 ] = { None, Weak, Strong };
+}
+variable Boundaries {
+  type discrete [ 3 ] = { None, Weak, Strong };
+}
+variable CldShadeConv {
+  type discrete [ 3 ] = { None, Some, Marked };
+}
+variable CompPlFcst {
+  type discrete [ 3 ] = { IncCapDecIns, LittleChange, DecCapIncIns };
+}
+variable CapChange {
+  type discrete [ 3 ] = { Decreasing, LittleChange, Increasing };
+}
+variable LoLevMoistAd {
+  type discrete [ 4 ] = { StrongPos, WeakPos, Neutral, Negative };
+}
+variable InsChange {
+  type discrete [ 3 ] = { Decreasing, LittleChange, Increasing };
+}
+variable MountainFcst {
+  type discrete [ 3 ] = { XNIL, SIG, SVR };
+}
+variable Date {
+  type discrete [ 6 ] = { May15_Jun14, Jun15_Jul1, Jul2_Jul15, Jul16_Aug10, Aug11_Aug20, Aug20_Sep15 };
+}
+variable Scenario {
+  type discrete [ 11 ] = { A, B, C, D, E, F, G, H, I, J, K };
+}
+variable ScenRelAMCIN {
+  type discrete [ 2 ] = { AB, CThruK };
+}
+variable MorningCIN {
+  type discrete [ 4 ] = { None, PartInhibit, Stifling, TotalInhibit };
+}
+variable AMCINInScen {
+  type discrete [ 3 ] = { LessThanAve, Average, MoreThanAve };
+}
+variable CapInScen {
+  type discrete [ 3 ] = { LessThanAve, Average, MoreThanAve };
+}
+variable ScenRelAMIns {
+  type discrete [ 6 ] = { ABI, CDEJ, F, G, H, K };
+}
+variable LIfr12ZDENSd {
+  type discrete [ 4 ] = { LIGt0, N1GtLIGt_4, N5GtLIGt_8, LILt_8 };
+}
+variable AMDewptCalPl {
+  type discrete [ 3 ] = { Instability, Neutral, Stability };
+}
+variable AMInsWliScen {
+  type discrete [ 3 ] = { LessUnstable, Average, MoreUnstable };
+}
+variable InsSclInScen {
+  type discrete [ 3 ] = { LessUnstable, Average, MoreUnstable };
+}
+variable ScenRel3_4 {
+  type discrete [ 5 ] = { ACEFK, B, D, GJ, HI };
+}
+variable LatestCIN {
+  type discrete [ 4 ] = { None, PartInhibit, Stifling, TotalInhibit };
+}
+variable LLIW {
+  type discrete [ 4 ] = { Unfavorable, Weak, Moderate, Strong };
+}
+variable CurPropConv {
+  type discrete [ 4 ] = { None, Slight, Moderate, Strong };
+}
+variable ScnRelPlFcst {
+  type discrete [ 11 ] = { A, B, C, D, E, F, G, H, I, J, K };
+}
+variable PlainsFcst {
+  type discrete [ 3 ] = { XNIL, SIG, SVR };
+}
+variable N34StarFcst {
+  type discrete [ 3 ] = { XNIL, SIG, SVR };
+}
+variable R5Fcst {
+  type discrete [ 3 ] = { XNIL, SIG, SVR };
+}
+variable Dewpoints {
+  type discrete [ 7 ] = { LowEvrywhere, LowAtStation, LowSHighN, LowNHighS, LowMtsHighPl, HighEvrywher, Other };
+}
+variable LowLLapse {
+  type discrete [ 4 ] = { CloseToDryAd, Steep, ModerateOrLe, Stable };
+}
+variable MeanRH {
+  type discrete [ 3 ] = { VeryMoist, Average, Dry };
+}
+variable MidLLapse {
+  type discrete [ 3 ] = { CloseToDryAd, Steep, ModerateOrLe };
+}
+variable MvmtFeatures {
+  type discrete [ 4 ] = { StrongFront, MarkedUpper, OtherRapid, NoMajor };
+}
+variable RHRatio {
+  type discrete [ 3 ] = { MoistMDryL, DryMMoistL, Other };
+}
+variable SfcWndShfDis {
+  type discrete [ 7 ] = { DenvCyclone, E_W_N, E_W_S, MovingFtorOt, DryLine, None, Other };
+}
+variable SynForcng {
+  type discrete [ 5 ] = { SigNegative, NegToPos, SigPositive, PosToNeg, LittleChange };
+}
+variable TempDis {
+  type discrete [ 4 ] = { QStationary, Moving, None, Other };
+}
+variable WindAloft {
+  type discrete [ 4 ] = { LV, SWQuad, NWQuad, AllElse };
+}
+variable WindFieldMt {
+  type discrete [ 2 ] = { Westerly, LVorOther };
+}
+variable WindFieldPln {
+  type discrete [ 6 ] = { LV, DenvCyclone, LongAnticyc, E_NE, SEQuad, WidespdDnsl };
+}
+probability ( N0_7muVerMo ) {
+    table 0.2583, 0.2515, 0.2417, 0.2485;
+};
+
+probability ( SubjVertMo ) {
+    table 0.1487, 0.1481, 0.5012, 0.2020;
+};
+
+probability ( QGVertMotion ) {
+    table 0.1465, 0.1519, 0.4911, 0.2105;
+};
+
+probability ( CombVerMo | N0_7muVerMo, SubjVertMo, QGVertMotion ) {
+    ( StrongUp, StronUp, StrongUp ) 0.9821, 0.0059, 0.0064, 0.0057;
+    ( StrongUp, StronUp, WeakUp ) 0.8895, 0.0988, 0.0061, 0.0055;
+    ( StrongUp, StronUp, Neutral ) 0.7687, 0.1623, 0.0673, 0.0017;
+    ( StrongUp, StronUp, Down ) 0.2261, 0.4332, 0.2793, 0.0613;
+    ( StrongUp, WeakUp, StrongUp ) 0.8359, 0.1533, 0.0057, 0.0050;
+    ( StrongUp, WeakUp, WeakUp ) 0.5955, 0.3921, 0.0067, 0.0058;
+    ( StrongUp, WeakUp, Neutral ) 0.1037, 0.7540, 0.1404, 0.0018;
+    ( StrongUp, WeakUp, Down ) 0.0867, 0.3040, 0.4924, 0.1170;
+    ( StrongUp, Neutral, StrongUp ) 0.6959, 0.2320, 0.0703, 0.0018;
+    ( StrongUp, Neutral, WeakUp ) 0.1589, 0.6737, 0.1656, 0.0018;
+    ( StrongUp, Neutral, Neutral ) 0.1874, 0.6040, 0.2080, 0.0005;
+    ( StrongUp, Neutral, Down ) 0.1206, 0.2125, 0.5875, 0.0793;
+    ( StrongUp, Down, StrongUp ) 0.3056, 0.4260, 0.1648, 0.1036;
+    ( StrongUp, Down, WeakUp ) 0.1230, 0.3254, 0.4162, 0.1354;
+    ( StrongUp, Down, Neutral ) 0.0648, 0.1683, 0.6536, 0.1133;
+    ( StrongUp, Down, Down ) 0.0815, 0.0988, 0.1386, 0.6812;
+    ( WeakUp, StronUp, StrongUp ) 0.8822, 0.1073, 0.0051, 0.0055;
+    ( WeakUp, StronUp, WeakUp ) 0.6830, 0.3063, 0.0052, 0.0056;
+    ( WeakUp, StronUp, Neutral ) 0.1617, 0.6841, 0.1522, 0.0020;
+    ( WeakUp, StronUp, Down ) 0.1183, 0.3656, 0.4013, 0.1147;
+    ( WeakUp, WeakUp, StrongUp ) 0.6491, 0.3383, 0.0064, 0.0062;
+    ( WeakUp, WeakUp, WeakUp ) 0.0048, 0.9858, 0.0047, 0.0047;
+    ( WeakUp, WeakUp, Neutral ) 0.0016, 0.7610, 0.2358, 0.0016;
+    ( WeakUp, WeakUp, Down ) 0.0035, 0.1944, 0.7129, 0.0892;
+    ( WeakUp, Neutral, StrongUp ) 0.1317, 0.6937, 0.1729, 0.0017;
+    ( WeakUp, Neutral, WeakUp ) 0.0015, 0.7023, 0.2948, 0.0014;
+    ( WeakUp, Neutral, Neutral ) 0.0005, 0.2866, 0.7124, 0.0005;
+    ( WeakUp, Neutral, Down ) 0.0013, 0.1819, 0.3760, 0.4408;
+    ( WeakUp, Down, StrongUp ) 0.1820, 0.2964, 0.4332, 0.0884;
+    ( WeakUp, Down, WeakUp ) 0.0042, 0.2270, 0.6104, 0.1584;
+    ( WeakUp, Down, Neutral ) 0.0012, 0.1711, 0.4838, 0.3439;
+    ( WeakUp, Down, Down ) 0.0027, 0.0895, 0.1624, 0.7454;
+    ( Neutral, StronUp, StrongUp ) 0.7395, 0.1536, 0.1020, 0.0048;
+    ( Neutral, StronUp, WeakUp ) 0.1739, 0.5869, 0.2342, 0.0050;
+    ( Neutral, StronUp, Neutral ) 0.1341, 0.5801, 0.2841, 0.0017;
+    ( Neutral, StronUp, Down ) 0.0513, 0.2022, 0.6782, 0.0683;
+    ( Neutral, WeakUp, StrongUp ) 0.1571, 0.6814, 0.1539, 0.0076;
+    ( Neutral, WeakUp, WeakUp ) 0.0057, 0.6615, 0.3276, 0.0053;
+    ( Neutral, WeakUp, Neutral ) 0.0020, 0.3418, 0.6542, 0.0019;
+    ( Neutral, WeakUp, Down ) 0.0037, 0.1675, 0.3840, 0.4448;
+    ( Neutral, Neutral, StrongUp ) 0.1923, 0.5782, 0.2279, 0.0016;
+    ( Neutral, Neutral, WeakUp ) 0.0021, 0.3202, 0.6759, 0.0019;
+    ( Neutral, Neutral, Neutral ) 0.0005, 0.0005, 0.9984, 0.0005;
+    ( Neutral, Neutral, Down ) 0.0011, 0.0012, 0.7165, 0.2812;
+    ( Neutral, Down, StrongUp ) 0.1113, 0.2428, 0.5380, 0.1080;
+    ( Neutral, Down, WeakUp ) 0.0041, 0.1453, 0.4871, 0.3635;
+    ( Neutral, Down, Neutral ) 0.0014, 0.0014, 0.6882, 0.3091;
+    ( Neutral, Down, Down ) 0.0026, 0.0026, 0.3798, 0.6150;
+    ( Down, StronUp, StrongUp ) 0.1755, 0.4417, 0.2998, 0.0830;
+    ( Down, StronUp, WeakUp ) 0.0874, 0.3098, 0.4934, 0.1093;
+    ( Down, StronUp, Neutral ) 0.1052, 0.1777, 0.6090, 0.1081;
+    ( Down, StronUp, Down ) 0.1084, 0.0598, 0.2707, 0.5611;
+    ( Down, WeakUp, StrongUp ) 0.1054, 0.3535, 0.4360, 0.1051;
+    ( Down, WeakUp, WeakUp ) 0.0057, 0.2137, 0.6393, 0.1414;
+    ( Down, WeakUp, Neutral ) 0.0015, 0.1777, 0.5139, 0.3068;
+    ( Down, WeakUp, Down ) 0.0040, 0.1113, 0.1865, 0.6982;
+    ( Down, Neutral, StrongUp ) 0.1153, 0.2324, 0.5563, 0.0960;
+    ( Down, Neutral, WeakUp ) 0.0016, 0.1266, 0.4916, 0.3801;
+    ( Down, Neutral, Neutral ) 0.0005, 0.0005, 0.6830, 0.3160;
+    ( Down, Neutral, Down ) 0.0012, 0.0013, 0.3321, 0.6655;
+    ( Down, Down, StrongUp ) 0.1052, 0.0619, 0.2437, 0.5892;
+    ( Down, Down, WeakUp ) 0.0045, 0.1109, 0.1780, 0.7067;
+    ( Down, Down, Neutral ) 0.0013, 0.0013, 0.3157, 0.6817;
+    ( Down, Down, Down ) 0.0031, 0.0031, 0.0035, 0.9903;
+};
+
+probability ( AreaMeso_ALS | CombVerMo ) {
+    ( StrongUp ) 0.9992, 0.0003, 0.0003, 0.0003;
+    ( WeakUp ) 0.0001, 0.9997, 0.0001, 0.0001;
+    ( Neutral ) 0.0001, 0.0001, 0.9998, 0.0001;
+    ( Down ) 0.0002, 0.0002, 0.0002, 0.9995;
+};
+
+probability ( SatContMoist ) {
+    table 0.1545, 0.1994, 0.4002, 0.2460;
+};
+
+probability ( RaoContMoist ) {
+    table 0.1546, 0.2006, 0.3985, 0.2463;
+};
+
+probability ( CombMoisture | SatContMoist, RaoContMoist ) {
+    ( VeryWet, VeryWet ) 0.8939, 0.1037, 0.0013, 0.0012;
+    ( VeryWet, Wet ) 0.6278, 0.3240, 0.0473, 0.0009;
+    ( VeryWet, Neutral ) 0.2897, 0.5011, 0.2087, 0.0005;
+    ( VeryWet, Dry ) 0.2608, 0.3629, 0.2373, 0.1390;
+    ( Wet, VeryWet ) 0.5257, 0.4314, 0.0419, 0.0010;
+    ( Wet, Wet ) 0.1309, 0.6011, 0.2048, 0.0632;
+    ( Wet, Neutral ) 0.0501, 0.4254, 0.4287, 0.0958;
+    ( Wet, Dry ) 0.1262, 0.3105, 0.2851, 0.2782;
+    ( Neutral, VeryWet ) 0.2258, 0.3047, 0.3630, 0.1065;
+    ( Neutral, Wet ) 0.0993, 0.3272, 0.5140, 0.0595;
+    ( Neutral, Neutral ) 0.0002, 0.1584, 0.6804, 0.1609;
+    ( Neutral, Dry ) 0.0003, 0.1093, 0.3493, 0.5410;
+    ( Dry, VeryWet ) 0.2194, 0.3081, 0.2253, 0.2472;
+    ( Dry, Wet ) 0.2447, 0.3003, 0.1959, 0.2590;
+    ( Dry, Neutral ) 0.2554, 0.2324, 0.2551, 0.2571;
+    ( Dry, Dry ) 0.2374, 0.2664, 0.2402, 0.2560;
+};
+
+probability ( AreaMoDryAir | AreaMeso_ALS, CombMoisture ) {
+    ( StrongUp, VeryWet ) 0.9917, 0.0057, 0.0013, 0.0013;
+    ( StrongUp, Wet ) 0.7564, 0.2418, 0.0009, 0.0009;
+    ( StrongUp, Neutral ) 0.2255, 0.5180, 0.2473, 0.0091;
+    ( StrongUp, Dry ) 0.0016, 0.2579, 0.5588, 0.1816;
+    ( WeakUp, VeryWet ) 0.7901, 0.2087, 0.0006, 0.0006;
+    ( WeakUp, Wet ) 0.3263, 0.5750, 0.0983, 0.0004;
+    ( WeakUp, Neutral ) 0.0124, 0.3808, 0.5482, 0.0586;
+    ( WeakUp, Dry ) 0.0006, 0.0250, 0.4471, 0.5273;
+    ( Neutral, VeryWet ) 0.7102, 0.2761, 0.0133, 0.0004;
+    ( Neutral, Wet ) 0.1872, 0.6031, 0.2094, 0.0002;
+    ( Neutral, Neutral ) 0.0062, 0.0951, 0.8065, 0.0922;
+    ( Neutral, Dry ) 0.0004, 0.0004, 0.2789, 0.7203;
+    ( Down, VeryWet ) 0.2530, 0.7044, 0.0416, 0.0010;
+    ( Down, Wet ) 0.0661, 0.3661, 0.4442, 0.1236;
+    ( Down, Neutral ) 0.0005, 0.0544, 0.5135, 0.4315;
+    ( Down, Dry ) 0.0009, 0.0009, 0.0102, 0.9880;
+};
+
+probability ( VISCloudCov ) {
+    table 0.1049, 0.4962, 0.3989;
+};
+
+probability ( IRCloudCover ) {
+    table 0.1491, 0.4476, 0.4033;
+};
+
+probability ( CombClouds | VISCloudCov, IRCloudCover ) {
+    ( Cloudy, Cloudy ) 0.9508, 0.0472, 0.0020;
+    ( Cloudy, PC ) 0.8565, 0.1281, 0.0154;
+    ( Cloudy, Clear ) 0.7953, 0.1074, 0.0973;
+    ( PC, Cloudy ) 0.4634, 0.5012, 0.0354;
+    ( PC, PC ) 0.0890, 0.8131, 0.0979;
+    ( PC, Clear ) 0.0488, 0.4787, 0.4725;
+    ( Clear, Cloudy ) 0.0999, 0.3958, 0.5042;
+    ( Clear, PC ) 0.0269, 0.2638, 0.7093;
+    ( Clear, Clear ) 0.0002, 0.0171, 0.9827;
+};
+
+probability ( CldShadeOth | AreaMoDryAir, AreaMeso_ALS, CombClouds ) {
+    ( VeryWet, StrongUp, Cloudy ) 0.9943, 0.0029, 0.0029;
+    ( VeryWet, StrongUp, PC ) 0.8765, 0.1220, 0.0015;
+    ( VeryWet, StrongUp, Clear ) 0.2724, 0.3444, 0.3833;
+    ( VeryWet, WeakUp, Cloudy ) 0.9056, 0.0918, 0.0027;
+    ( VeryWet, WeakUp, PC ) 0.4331, 0.5414, 0.0255;
+    ( VeryWet, WeakUp, Clear ) 0.0547, 0.4849, 0.4604;
+    ( VeryWet, Neutral, Cloudy ) 0.9516, 0.0458, 0.0026;
+    ( VeryWet, Neutral, PC ) 0.2182, 0.7674, 0.0144;
+    ( VeryWet, Neutral, Clear ) 0.0122, 0.2683, 0.7195;
+    ( VeryWet, Down, Cloudy ) 0.7886, 0.1887, 0.0226;
+    ( VeryWet, Down, PC ) 0.0058, 0.4933, 0.5008;
+    ( VeryWet, Down, Clear ) 0.0061, 0.0874, 0.9065;
+    ( Wet, StrongUp, Cloudy ) 0.9341, 0.0603, 0.0057;
+    ( Wet, StrongUp, PC ) 0.6690, 0.3203, 0.0107;
+    ( Wet, StrongUp, Clear ) 0.1426, 0.4122, 0.4452;
+    ( Wet, WeakUp, Cloudy ) 0.9088, 0.0826, 0.0086;
+    ( Wet, WeakUp, PC ) 0.2341, 0.5925, 0.1734;
+    ( Wet, WeakUp, Clear ) 0.0059, 0.2778, 0.7164;
+    ( Wet, Neutral, Cloudy ) 0.8018, 0.1965, 0.0017;
+    ( Wet, Neutral, PC ) 0.0095, 0.8888, 0.1017;
+    ( Wet, Neutral, Clear ) 0.0007, 0.1244, 0.8749;
+    ( Wet, Down, Cloudy ) 0.6625, 0.3113, 0.0262;
+    ( Wet, Down, PC ) 0.0017, 0.3877, 0.6105;
+    ( Wet, Down, Clear ) 0.0017, 0.0188, 0.9795;
+    ( Neutral, StrongUp, Cloudy ) 0.9496, 0.0411, 0.0093;
+    ( Neutral, StrongUp, PC ) 0.4783, 0.4548, 0.0669;
+    ( Neutral, StrongUp, Clear ) 0.1116, 0.4582, 0.4302;
+    ( Neutral, WeakUp, Cloudy ) 0.8524, 0.1450, 0.0026;
+    ( Neutral, WeakUp, PC ) 0.1451, 0.7860, 0.0689;
+    ( Neutral, WeakUp, Clear ) 0.0008, 0.2177, 0.7815;
+    ( Neutral, Neutral, Cloudy ) 0.7842, 0.1956, 0.0202;
+    ( Neutral, Neutral, PC ) 0.0190, 0.8720, 0.1090;
+    ( Neutral, Neutral, Clear ) 0.0004, 0.0573, 0.9423;
+    ( Neutral, Down, Cloudy ) 0.5596, 0.4162, 0.0242;
+    ( Neutral, Down, PC ) 0.0062, 0.7225, 0.2713;
+    ( Neutral, Down, Clear ) 0.0012, 0.0091, 0.9897;
+    ( Dry, StrongUp, Cloudy ) 0.9145, 0.0428, 0.0428;
+    ( Dry, StrongUp, PC ) 0.3322, 0.6526, 0.0152;
+    ( Dry, StrongUp, Clear ) 0.1099, 0.1977, 0.6924;
+    ( Dry, WeakUp, Cloudy ) 0.5978, 0.3973, 0.0049;
+    ( Dry, WeakUp, PC ) 0.0192, 0.9311, 0.0498;
+    ( Dry, WeakUp, Clear ) 0.0022, 0.1260, 0.8717;
+    ( Dry, Neutral, Cloudy ) 0.7751, 0.1885, 0.0364;
+    ( Dry, Neutral, PC ) 0.0189, 0.7820, 0.1990;
+    ( Dry, Neutral, Clear ) 0.0010, 0.0487, 0.9503;
+    ( Dry, Down, Cloudy ) 0.4342, 0.5460, 0.0197;
+    ( Dry, Down, PC ) 0.0489, 0.6635, 0.2877;
+    ( Dry, Down, Clear ) 0.0041, 0.0011, 0.9948;
+};
+
+probability ( AMInstabMt ) {
+    table 0.3291, 0.3387, 0.3322;
+};
+
+probability ( InsInMt | CldShadeOth, AMInstabMt ) {
+    ( Cloudy, None ) 0.8782, 0.1213, 0.0005;
+    ( Cloudy, Weak ) 0.0032, 0.3919, 0.6048;
+    ( Cloudy, Strong ) 0.0004, 0.0446, 0.9550;
+    ( PC, None ) 0.6051, 0.3816, 0.0133;
+    ( PC, Weak ) 0.0002, 0.3964, 0.6033;
+    ( PC, Strong ) 0.0002, 0.0003, 0.9995;
+    ( Clear, None ) 0.5080, 0.3418, 0.1502;
+    ( Clear, Weak ) 0.0002, 0.1585, 0.8412;
+    ( Clear, Strong ) 0.0002, 0.0002, 0.9996;
+};
+
+probability ( WndHodograph ) {
+    table 0.2998, 0.2507, 0.2468, 0.2028;
+};
+
+probability ( OutflowFrMt | InsInMt, WndHodograph ) {
+    ( None, DCVZFavor ) 0.9989, 0.0005, 0.0006;
+    ( None, StrongWest ) 0.9988, 0.0006, 0.0006;
+    ( None, Westerly ) 0.9987, 0.0007, 0.0006;
+    ( None, Other ) 0.9985, 0.0008, 0.0008;
+    ( Weak, DCVZFavor ) 0.5018, 0.4125, 0.0856;
+    ( Weak, StrongWest ) 0.1633, 0.3911, 0.4456;
+    ( Weak, Westerly ) 0.3464, 0.5923, 0.0613;
+    ( Weak, Other ) 0.8009, 0.1840, 0.0151;
+    ( Strong, DCVZFavor ) 0.0444, 0.4462, 0.5094;
+    ( Strong, StrongWest ) 0.0135, 0.1546, 0.8319;
+    ( Strong, Westerly ) 0.1131, 0.2249, 0.6620;
+    ( Strong, Other ) 0.6159, 0.2941, 0.0900;
+};
+
+probability ( MorningBound ) {
+    table 0.4952, 0.3579, 0.1469;
+};
+
+probability ( Boundaries | OutflowFrMt, WndHodograph, MorningBound ) {
+    ( None, DCVZFavor, None ) 0.4913, 0.4876, 0.0212;
+    ( None, DCVZFavor, Weak ) 0.3910, 0.4132, 0.1958;
+    ( None, DCVZFavor, Strong ) 0.1195, 0.2661, 0.6144;
+    ( None, StrongWest, None ) 0.7397, 0.2270, 0.0333;
+    ( None, StrongWest, Weak ) 0.4906, 0.4158, 0.0936;
+    ( None, StrongWest, Strong ) 0.2706, 0.3850, 0.3444;
+    ( None, Westerly, None ) 0.7919, 0.1966, 0.0115;
+    ( None, Westerly, Weak ) 0.3557, 0.5038, 0.1404;
+    ( None, Westerly, Strong ) 0.2369, 0.3815, 0.3816;
+    ( None, Other, None ) 0.7253, 0.2496, 0.0251;
+    ( None, Other, Weak ) 0.2724, 0.5955, 0.1321;
+    ( None, Other, Strong ) 0.0390, 0.3589, 0.6021;
+    ( Weak, DCVZFavor, None ) 0.2800, 0.6441, 0.0759;
+    ( Weak, DCVZFavor, Weak ) 0.1063, 0.5123, 0.3814;
+    ( Weak, DCVZFavor, Strong ) 0.0241, 0.2343, 0.7417;
+    ( Weak, StrongWest, None ) 0.1814, 0.7077, 0.1109;
+    ( Weak, StrongWest, Weak ) 0.0679, 0.7556, 0.1765;
+    ( Weak, StrongWest, Strong ) 0.0918, 0.4289, 0.4792;
+    ( Weak, Westerly, None ) 0.1574, 0.7122, 0.1303;
+    ( Weak, Westerly, Weak ) 0.0637, 0.7724, 0.1639;
+    ( Weak, Westerly, Strong ) 0.0556, 0.4837, 0.4607;
+    ( Weak, Other, None ) 0.4103, 0.5179, 0.0719;
+    ( Weak, Other, Weak ) 0.2387, 0.6440, 0.1173;
+    ( Weak, Other, Strong ) 0.0710, 0.2877, 0.6413;
+    ( Strong, DCVZFavor, None ) 0.0007, 0.5531, 0.4463;
+    ( Strong, DCVZFavor, Weak ) 0.0010, 0.4043, 0.5947;
+    ( Strong, DCVZFavor, Strong ) 0.0020, 0.1510, 0.8470;
+    ( Strong, StrongWest, None ) 0.0004, 0.5154, 0.4841;
+    ( Strong, StrongWest, Weak ) 0.0006, 0.3984, 0.6010;
+    ( Strong, StrongWest, Strong ) 0.0015, 0.1990, 0.7995;
+    ( Strong, Westerly, None ) 0.0006, 0.6930, 0.3063;
+    ( Strong, Westerly, Weak ) 0.0009, 0.4928, 0.5063;
+    ( Strong, Westerly, Strong ) 0.0022, 0.2051, 0.7927;
+    ( Strong, Other, None ) 0.0058, 0.7977, 0.1965;
+    ( Strong, Other, Weak ) 0.0284, 0.4200, 0.5516;
+    ( Strong, Other, Strong ) 0.0201, 0.0905, 0.8894;
+};
+
+probability ( CldShadeConv | InsInMt, WndHodograph ) {
+    ( None, DCVZFavor ) 0.9989, 0.0006, 0.0005;
+    ( None, StrongWest ) 0.9988, 0.0006, 0.0006;
+    ( None, Westerly ) 0.9988, 0.0006, 0.0006;
+    ( None, Other ) 0.9985, 0.0008, 0.0008;
+    ( Weak, DCVZFavor ) 0.3249, 0.5844, 0.0907;
+    ( Weak, StrongWest ) 0.2002, 0.6815, 0.1182;
+    ( Weak, Westerly ) 0.5152, 0.4461, 0.0387;
+    ( Weak, Other ) 0.7781, 0.2089, 0.0130;
+    ( Strong, DCVZFavor ) 0.0002, 0.3163, 0.6836;
+    ( Strong, StrongWest ) 0.0002, 0.1974, 0.8023;
+    ( Strong, Westerly ) 0.0958, 0.4952, 0.4089;
+    ( Strong, Other ) 0.5086, 0.3877, 0.1037;
+};
+
+probability ( CompPlFcst | Boundaries, CldShadeConv, AreaMeso_ALS, CldShadeOth ) {
+    ( None, None, StrongUp, Cloudy ) 0.3403, 0.3461, 0.3136;
+    ( None, None, StrongUp, PC ) 0.0547, 0.3475, 0.5978;
+    ( None, None, StrongUp, Clear ) 0.1182, 0.3334, 0.5484;
+    ( None, None, WeakUp, Cloudy ) 0.5979, 0.3065, 0.0956;
+    ( None, None, WeakUp, PC ) 0.4220, 0.2772, 0.3008;
+    ( None, None, WeakUp, Clear ) 0.1926, 0.5426, 0.2648;
+    ( None, None, Neutral, Cloudy ) 0.6460, 0.3298, 0.0242;
+    ( None, None, Neutral, PC ) 0.4677, 0.4098, 0.1225;
+    ( None, None, Neutral, Clear ) 0.2394, 0.4540, 0.3066;
+    ( None, None, Down, Cloudy ) 0.5527, 0.4100, 0.0373;
+    ( None, None, Down, PC ) 0.6397, 0.3148, 0.0455;
+    ( None, None, Down, Clear ) 0.6016, 0.3575, 0.0409;
+    ( None, Some, StrongUp, Cloudy ) 0.4800, 0.2274, 0.2926;
+    ( None, Some, StrongUp, PC ) 0.4325, 0.2340, 0.3334;
+    ( None, Some, StrongUp, Clear ) 0.3940, 0.1553, 0.4507;
+    ( None, Some, WeakUp, Cloudy ) 0.6098, 0.3190, 0.0712;
+    ( None, Some, WeakUp, PC ) 0.3409, 0.3845, 0.2746;
+    ( None, Some, WeakUp, Clear ) 0.2896, 0.5647, 0.1457;
+    ( None, Some, Neutral, Cloudy ) 0.7372, 0.1674, 0.0953;
+    ( None, Some, Neutral, PC ) 0.4539, 0.4268, 0.1194;
+    ( None, Some, Neutral, Clear ) 0.3021, 0.4272, 0.2707;
+    ( None, Some, Down, Cloudy ) 0.5254, 0.4530, 0.0216;
+    ( None, Some, Down, PC ) 0.7076, 0.2328, 0.0596;
+    ( None, Some, Down, Clear ) 0.6313, 0.3191, 0.0496;
+    ( None, Marked, StrongUp, Cloudy ) 0.5219, 0.3314, 0.1467;
+    ( None, Marked, StrongUp, PC ) 0.4905, 0.2517, 0.2578;
+    ( None, Marked, StrongUp, Clear ) 0.2853, 0.4093, 0.3054;
+    ( None, Marked, WeakUp, Cloudy ) 0.6698, 0.3026, 0.0276;
+    ( None, Marked, WeakUp, PC ) 0.6909, 0.1508, 0.1583;
+    ( None, Marked, WeakUp, Clear ) 0.4131, 0.3674, 0.2195;
+    ( None, Marked, Neutral, Cloudy ) 0.7029, 0.2758, 0.0213;
+    ( None, Marked, Neutral, PC ) 0.6313, 0.2620, 0.1066;
+    ( None, Marked, Neutral, Clear ) 0.5537, 0.3641, 0.0822;
+    ( None, Marked, Down, Cloudy ) 0.5881, 0.3352, 0.0767;
+    ( None, Marked, Down, PC ) 0.8794, 0.0985, 0.0221;
+    ( None, Marked, Down, Clear ) 0.8872, 0.1037, 0.0091;
+    ( Weak, None, StrongUp, Cloudy ) 0.3997, 0.3756, 0.2247;
+    ( Weak, None, StrongUp, PC ) 0.0053, 0.3998, 0.5949;
+    ( Weak, None, StrongUp, Clear ) 0.0391, 0.2490, 0.7119;
+    ( Weak, None, WeakUp, Cloudy ) 0.4463, 0.2490, 0.3047;
+    ( Weak, None, WeakUp, PC ) 0.3071, 0.3620, 0.3309;
+    ( Weak, None, WeakUp, Clear ) 0.1175, 0.5346, 0.3478;
+    ( Weak, None, Neutral, Cloudy ) 0.5253, 0.2582, 0.2166;
+    ( Weak, None, Neutral, PC ) 0.3811, 0.4067, 0.2122;
+    ( Weak, None, Neutral, Clear ) 0.1790, 0.4191, 0.4020;
+    ( Weak, None, Down, Cloudy ) 0.5274, 0.4376, 0.0350;
+    ( Weak, None, Down, PC ) 0.6042, 0.2873, 0.1085;
+    ( Weak, None, Down, Clear ) 0.6631, 0.2184, 0.1185;
+    ( Weak, Some, StrongUp, Cloudy ) 0.3304, 0.3445, 0.3251;
+    ( Weak, Some, StrongUp, PC ) 0.0804, 0.2987, 0.6208;
+    ( Weak, Some, StrongUp, Clear ) 0.0924, 0.2321, 0.6755;
+    ( Weak, Some, WeakUp, Cloudy ) 0.5258, 0.2812, 0.1929;
+    ( Weak, Some, WeakUp, PC ) 0.4061, 0.3539, 0.2400;
+    ( Weak, Some, WeakUp, Clear ) 0.1732, 0.4920, 0.3348;
+    ( Weak, Some, Neutral, Cloudy ) 0.5667, 0.3169, 0.1164;
+    ( Weak, Some, Neutral, PC ) 0.4548, 0.4052, 0.1400;
+    ( Weak, Some, Neutral, Clear ) 0.2634, 0.4559, 0.2807;
+    ( Weak, Some, Down, Cloudy ) 0.6581, 0.2544, 0.0876;
+    ( Weak, Some, Down, PC ) 0.5752, 0.3011, 0.1236;
+    ( Weak, Some, Down, Clear ) 0.6339, 0.3247, 0.0414;
+    ( Weak, Marked, StrongUp, Cloudy ) 0.4131, 0.3889, 0.1979;
+    ( Weak, Marked, StrongUp, PC ) 0.2378, 0.5691, 0.1932;
+    ( Weak, Marked, StrongUp, Clear ) 0.1404, 0.3790, 0.4807;
+    ( Weak, Marked, WeakUp, Cloudy ) 0.5896, 0.3109, 0.0994;
+    ( Weak, Marked, WeakUp, PC ) 0.4383, 0.3774, 0.1843;
+    ( Weak, Marked, WeakUp, Clear ) 0.2923, 0.5227, 0.1850;
+    ( Weak, Marked, Neutral, Cloudy ) 0.5723, 0.3117, 0.1159;
+    ( Weak, Marked, Neutral, PC ) 0.5498, 0.2974, 0.1528;
+    ( Weak, Marked, Neutral, Clear ) 0.4666, 0.2868, 0.2465;
+    ( Weak, Marked, Down, Cloudy ) 0.6453, 0.2473, 0.1073;
+    ( Weak, Marked, Down, PC ) 0.7515, 0.1830, 0.0655;
+    ( Weak, Marked, Down, Clear ) 0.6752, 0.2524, 0.0725;
+    ( Strong, None, StrongUp, Cloudy ) 0.4420, 0.2654, 0.2926;
+    ( Strong, None, StrongUp, PC ) 0.0175, 0.1970, 0.7855;
+    ( Strong, None, StrongUp, Clear ) 0.1125, 0.2863, 0.6012;
+    ( Strong, None, WeakUp, Cloudy ) 0.2928, 0.4250, 0.2823;
+    ( Strong, None, WeakUp, PC ) 0.1581, 0.3744, 0.4675;
+    ( Strong, None, WeakUp, Clear ) 0.0943, 0.2724, 0.6333;
+    ( Strong, None, Neutral, Cloudy ) 0.5920, 0.1782, 0.2298;
+    ( Strong, None, Neutral, PC ) 0.2772, 0.4040, 0.3188;
+    ( Strong, None, Neutral, Clear ) 0.1165, 0.4448, 0.4387;
+    ( Strong, None, Down, Cloudy ) 0.7924, 0.1030, 0.1046;
+    ( Strong, None, Down, PC ) 0.4352, 0.2916, 0.2732;
+    ( Strong, None, Down, Clear ) 0.4335, 0.3550, 0.2115;
+    ( Strong, Some, StrongUp, Cloudy ) 0.3825, 0.2870, 0.3305;
+    ( Strong, Some, StrongUp, PC ) 0.0917, 0.6297, 0.2785;
+    ( Strong, Some, StrongUp, Clear ) 0.0622, 0.3777, 0.5601;
+    ( Strong, Some, WeakUp, Cloudy ) 0.3974, 0.2279, 0.3747;
+    ( Strong, Some, WeakUp, PC ) 0.1990, 0.4385, 0.3625;
+    ( Strong, Some, WeakUp, Clear ) 0.1645, 0.3716, 0.4639;
+    ( Strong, Some, Neutral, Cloudy ) 0.5716, 0.1914, 0.2370;
+    ( Strong, Some, Neutral, PC ) 0.3709, 0.4141, 0.2150;
+    ( Strong, Some, Neutral, Clear ) 0.1813, 0.4699, 0.3488;
+    ( Strong, Some, Down, Cloudy ) 0.3337, 0.5528, 0.1135;
+    ( Strong, Some, Down, PC ) 0.5114, 0.2989, 0.1897;
+    ( Strong, Some, Down, Clear ) 0.4961, 0.3967, 0.1072;
+    ( Strong, Marked, StrongUp, Cloudy ) 0.2563, 0.4096, 0.3341;
+    ( Strong, Marked, StrongUp, PC ) 0.1604, 0.3324, 0.5073;
+    ( Strong, Marked, StrongUp, Clear ) 0.2182, 0.2182, 0.5637;
+    ( Strong, Marked, WeakUp, Cloudy ) 0.4391, 0.3417, 0.2192;
+    ( Strong, Marked, WeakUp, PC ) 0.3327, 0.4188, 0.2485;
+    ( Strong, Marked, WeakUp, Clear ) 0.1768, 0.4140, 0.4092;
+    ( Strong, Marked, Neutral, Cloudy ) 0.4519, 0.4528, 0.0952;
+    ( Strong, Marked, Neutral, PC ) 0.4015, 0.3764, 0.2221;
+    ( Strong, Marked, Neutral, Clear ) 0.3802, 0.4112, 0.2086;
+    ( Strong, Marked, Down, Cloudy ) 0.6767, 0.2227, 0.1006;
+    ( Strong, Marked, Down, PC ) 0.7024, 0.2484, 0.0491;
+    ( Strong, Marked, Down, Clear ) 0.5763, 0.3210, 0.1027;
+};
+
+probability ( CapChange | CompPlFcst ) {
+    ( IncCapDecIns ) 0.0001, 0.0001, 0.9998;
+    ( LittleChange ) 0.0001, 0.9998, 0.0001;
+    ( DecCapIncIns ) 0.9997, 0.0001, 0.0001;
+};
+
+probability ( LoLevMoistAd ) {
+    table 0.1269, 0.2813, 0.2939, 0.2979;
+};
+
+probability ( InsChange | LoLevMoistAd, CompPlFcst ) {
+    ( StrongPos, IncCapDecIns ) 0.0006, 0.0615, 0.9379;
+    ( StrongPos, LittleChange ) 0.0006, 0.1114, 0.8880;
+    ( StrongPos, DecCapIncIns ) 0.0499, 0.1172, 0.8329;
+    ( WeakPos, IncCapDecIns ) 0.0475, 0.1641, 0.7884;
+    ( WeakPos, LittleChange ) 0.1003, 0.4095, 0.4902;
+    ( WeakPos, DecCapIncIns ) 0.2226, 0.5251, 0.2523;
+    ( Neutral, IncCapDecIns ) 0.1332, 0.4966, 0.3702;
+    ( Neutral, LittleChange ) 0.1889, 0.6019, 0.2092;
+    ( Neutral, DecCapIncIns ) 0.3666, 0.4983, 0.1350;
+    ( Negative, IncCapDecIns ) 0.5136, 0.3875, 0.0989;
+    ( Negative, LittleChange ) 0.8130, 0.1453, 0.0417;
+    ( Negative, DecCapIncIns ) 0.8893, 0.1025, 0.0082;
+};
+
+probability ( MountainFcst | InsInMt ) {
+    ( None ) 0.9997, 0.0001, 0.0001;
+    ( Weak ) 0.4745, 0.5075, 0.0180;
+    ( Strong ) 0.1971, 0.5091, 0.2938;
+};
+
+probability ( Date ) {
+    table 0.2536, 0.1274, 0.1041, 0.2143, 0.0740, 0.2266;
+};
+
+probability ( Scenario | Date ) {
+    ( May15_Jun14 ) 0.0976, 0.1568, 0.1075, 0.0889, 0.0783, 0.0118, 0.0806, 0.0972, 0.0903, 0.0260, 0.1651;
+    ( Jun15_Jul1 ) 0.0408, 0.1596, 0.0936, 0.1029, 0.1255, 0.0154, 0.1266, 0.0545, 0.0775, 0.1049, 0.0988;
+    ( Jul2_Jul15 ) 0.0333, 0.1094, 0.0951, 0.0820, 0.1651, 0.0315, 0.1431, 0.0393, 0.0714, 0.1429, 0.0868;
+    ( Jul16_Aug10 ) 0.0408, 0.1319, 0.0914, 0.0650, 0.2013, 0.0780, 0.0601, 0.0500, 0.0760, 0.1237, 0.0819;
+    ( Aug11_Aug20 ) 0.0455, 0.1264, 0.1187, 0.0701, 0.1580, 0.0456, 0.0911, 0.0511, 0.0839, 0.1272, 0.0823;
+    ( Aug20_Sep15 ) 0.0471, 0.1073, 0.1034, 0.0848, 0.1052, 0.0203, 0.1046, 0.0706, 0.0809, 0.1064, 0.1696;
+};
+
+probability ( ScenRelAMCIN | Scenario ) {
+    ( A ) 0.9995, 0.0005;
+    ( B ) 0.9998, 0.0002;
+    ( C ) 0.0003, 0.9997;
+    ( D ) 0.0004, 0.9996;
+    ( E ) 0.0002, 0.9998;
+    ( F ) 0.0009, 0.9991;
+    ( G ) 0.0003, 0.9997;
+    ( H ) 0.0005, 0.9995;
+    ( I ) 0.0004, 0.9996;
+    ( J ) 0.0003, 0.9997;
+    ( K ) 0.0002, 0.9998;
+};
+
+probability ( MorningCIN ) {
+    table 0.1496, 0.5694, 0.2016, 0.0793;
+};
+
+probability ( AMCINInScen | ScenRelAMCIN, MorningCIN ) {
+    ( AB, None ) 0.9979, 0.0010, 0.0010;
+    ( AB, PartInhibit ) 0.5890, 0.3843, 0.0267;
+    ( AB, Stifling ) 0.2305, 0.5022, 0.2673;
+    ( AB, TotalInhibit ) 0.0020, 0.0952, 0.9028;
+    ( CThruK, None ) 0.7333, 0.2664, 0.0003;
+    ( CThruK, PartInhibit ) 0.3051, 0.5923, 0.1026;
+    ( CThruK, Stifling ) 0.0121, 0.3983, 0.5896;
+    ( CThruK, TotalInhibit ) 0.0005, 0.0342, 0.9653;
+};
+
+probability ( CapInScen | AMCINInScen, CapChange ) {
+    ( LessThanAve, Decreasing ) 0.9992, 0.0004, 0.0004;
+    ( LessThanAve, LittleChange ) 0.9796, 0.0202, 0.0003;
+    ( LessThanAve, Increasing ) 0.3305, 0.3744, 0.2952;
+    ( Average, Decreasing ) 0.7351, 0.2646, 0.0003;
+    ( Average, LittleChange ) 0.0351, 0.9302, 0.0347;
+    ( Average, Increasing ) 0.0002, 0.2431, 0.7567;
+    ( MoreThanAve, Decreasing ) 0.2873, 0.3645, 0.3483;
+    ( MoreThanAve, LittleChange ) 0.0004, 0.0266, 0.9731;
+    ( MoreThanAve, Increasing ) 0.0003, 0.0003, 0.9993;
+};
+
+probability ( ScenRelAMIns | Scenario ) {
+    ( A ) 0.9973, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005;
+    ( B ) 0.9989, 0.0002, 0.0002, 0.0002, 0.0002, 0.0002;
+    ( C ) 0.0003, 0.9985, 0.0003, 0.0003, 0.0003, 0.0003;
+    ( D ) 0.0004, 0.9981, 0.0004, 0.0004, 0.0004, 0.0004;
+    ( E ) 0.0002, 0.9988, 0.0002, 0.0002, 0.0002, 0.0002;
+    ( F ) 0.0009, 0.0009, 0.9954, 0.0009, 0.0009, 0.0009;
+    ( G ) 0.0003, 0.0003, 0.0003, 0.9984, 0.0003, 0.0003;
+    ( H ) 0.0005, 0.0005, 0.0005, 0.0005, 0.9977, 0.0005;
+    ( I ) 0.9981, 0.0004, 0.0004, 0.0004, 0.0004, 0.0004;
+    ( J ) 0.0003, 0.9984, 0.0003, 0.0003, 0.0003, 0.0003;
+    ( K ) 0.0002, 0.0002, 0.0002, 0.0002, 0.0002, 0.9988;
+};
+
+probability ( LIfr12ZDENSd ) {
+    table 0.0982, 0.5273, 0.2961, 0.0784;
+};
+
+probability ( AMDewptCalPl ) {
+    table 0.2932, 0.2516, 0.4552;
+};
+
+probability ( AMInsWliScen | ScenRelAMIns, LIfr12ZDENSd, AMDewptCalPl ) {
+    ( ABI, LIGt0, Instability ) 0.5471, 0.3193, 0.1336;
+    ( ABI, LIGt0, Neutral ) 0.8536, 0.1223, 0.0241;
+    ( ABI, LIGt0, Stability ) 0.9338, 0.0563, 0.0099;
+    ( ABI, N1GtLIGt_4, Instability ) 0.3197, 0.2950, 0.3853;
+    ( ABI, N1GtLIGt_4, Neutral ) 0.4726, 0.2828, 0.2446;
+    ( ABI, N1GtLIGt_4, Stability ) 0.7666, 0.1865, 0.0469;
+    ( ABI, N5GtLIGt_8, Instability ) 0.0771, 0.2399, 0.6830;
+    ( ABI, N5GtLIGt_8, Neutral ) 0.1628, 0.4491, 0.3881;
+    ( ABI, N5GtLIGt_8, Stability ) 0.5282, 0.3972, 0.0746;
+    ( ABI, LILt_8, Instability ) 0.0054, 0.0792, 0.9154;
+    ( ABI, LILt_8, Neutral ) 0.0051, 0.1425, 0.8525;
+    ( ABI, LILt_8, Stability ) 0.3658, 0.3065, 0.3278;
+    ( CDEJ, LIGt0, Instability ) 0.3873, 0.2706, 0.3421;
+    ( CDEJ, LIGt0, Neutral ) 0.6577, 0.2598, 0.0825;
+    ( CDEJ, LIGt0, Stability ) 0.8641, 0.0966, 0.0393;
+    ( CDEJ, N1GtLIGt_4, Instability ) 0.1538, 0.2975, 0.5487;
+    ( CDEJ, N1GtLIGt_4, Neutral ) 0.2332, 0.5164, 0.2504;
+    ( CDEJ, N1GtLIGt_4, Stability ) 0.6060, 0.3042, 0.0898;
+    ( CDEJ, N5GtLIGt_8, Instability ) 0.0257, 0.1636, 0.8106;
+    ( CDEJ, N5GtLIGt_8, Neutral ) 0.2158, 0.3091, 0.4751;
+    ( CDEJ, N5GtLIGt_8, Stability ) 0.4499, 0.4048, 0.1453;
+    ( CDEJ, LILt_8, Instability ) 0.0263, 0.0578, 0.9159;
+    ( CDEJ, LILt_8, Neutral ) 0.0151, 0.1411, 0.8437;
+    ( CDEJ, LILt_8, Stability ) 0.2931, 0.2777, 0.4292;
+    ( F, LIGt0, Instability ) 0.2675, 0.3799, 0.3526;
+    ( F, LIGt0, Neutral ) 0.5732, 0.3942, 0.0325;
+    ( F, LIGt0, Stability ) 0.7426, 0.1690, 0.0884;
+    ( F, N1GtLIGt_4, Instability ) 0.1475, 0.3112, 0.5413;
+    ( F, N1GtLIGt_4, Neutral ) 0.1847, 0.6574, 0.1579;
+    ( F, N1GtLIGt_4, Stability ) 0.5224, 0.4099, 0.0677;
+    ( F, N5GtLIGt_8, Instability ) 0.0126, 0.0131, 0.9744;
+    ( F, N5GtLIGt_8, Neutral ) 0.0531, 0.4565, 0.4904;
+    ( F, N5GtLIGt_8, Stability ) 0.3467, 0.4674, 0.1860;
+    ( F, LILt_8, Instability ) 0.0358, 0.0358, 0.9284;
+    ( F, LILt_8, Neutral ) 0.0483, 0.0483, 0.9034;
+    ( F, LILt_8, Stability ) 0.0289, 0.5108, 0.4602;
+    ( G, LIGt0, Instability ) 0.2982, 0.3945, 0.3073;
+    ( G, LIGt0, Neutral ) 0.5650, 0.3872, 0.0478;
+    ( G, LIGt0, Stability ) 0.7184, 0.2500, 0.0316;
+    ( G, N1GtLIGt_4, Instability ) 0.1428, 0.3261, 0.5311;
+    ( G, N1GtLIGt_4, Neutral ) 0.1742, 0.6356, 0.1901;
+    ( G, N1GtLIGt_4, Stability ) 0.1237, 0.6949, 0.1814;
+    ( G, N5GtLIGt_8, Instability ) 0.0793, 0.2365, 0.6843;
+    ( G, N5GtLIGt_8, Neutral ) 0.1351, 0.5239, 0.3410;
+    ( G, N5GtLIGt_8, Stability ) 0.1069, 0.7151, 0.1781;
+    ( G, LILt_8, Instability ) 0.0617, 0.0666, 0.8717;
+    ( G, LILt_8, Neutral ) 0.0678, 0.2930, 0.6392;
+    ( G, LILt_8, Stability ) 0.0987, 0.2047, 0.6966;
+    ( H, LIGt0, Instability ) 0.3859, 0.5471, 0.0671;
+    ( H, LIGt0, Neutral ) 0.6815, 0.1620, 0.1565;
+    ( H, LIGt0, Stability ) 0.5419, 0.4475, 0.0106;
+    ( H, N1GtLIGt_4, Instability ) 0.0764, 0.2737, 0.6498;
+    ( H, N1GtLIGt_4, Neutral ) 0.2073, 0.4157, 0.3770;
+    ( H, N1GtLIGt_4, Stability ) 0.4607, 0.4219, 0.1174;
+    ( H, N5GtLIGt_8, Instability ) 0.0413, 0.1849, 0.7738;
+    ( H, N5GtLIGt_8, Neutral ) 0.0240, 0.3239, 0.6521;
+    ( H, N5GtLIGt_8, Stability ) 0.1219, 0.4093, 0.4688;
+    ( H, LILt_8, Instability ) 0.0215, 0.1687, 0.8098;
+    ( H, LILt_8, Neutral ) 0.0185, 0.1439, 0.8375;
+    ( H, LILt_8, Stability ) 0.1589, 0.3463, 0.4949;
+    ( K, LIGt0, Instability ) 0.3226, 0.5669, 0.1104;
+    ( K, LIGt0, Neutral ) 0.3980, 0.5561, 0.0460;
+    ( K, LIGt0, Stability ) 0.4664, 0.4002, 0.1334;
+    ( K, N1GtLIGt_4, Instability ) 0.0859, 0.3634, 0.5506;
+    ( K, N1GtLIGt_4, Neutral ) 0.2422, 0.5202, 0.2376;
+    ( K, N1GtLIGt_4, Stability ) 0.3140, 0.5373, 0.1488;
+    ( K, N5GtLIGt_8, Instability ) 0.0579, 0.1837, 0.7583;
+    ( K, N5GtLIGt_8, Neutral ) 0.1039, 0.4059, 0.4902;
+    ( K, N5GtLIGt_8, Stability ) 0.1655, 0.3018, 0.5328;
+    ( K, LILt_8, Instability ) 0.0127, 0.1408, 0.8465;
+    ( K, LILt_8, Neutral ) 0.0599, 0.1618, 0.7783;
+    ( K, LILt_8, Stability ) 0.0646, 0.3519, 0.5835;
+};
+
+probability ( InsSclInScen | AMInsWliScen, InsChange ) {
+    ( LessUnstable, Decreasing ) 0.9994, 0.0003, 0.0003;
+    ( LessUnstable, LittleChange ) 0.9028, 0.0969, 0.0003;
+    ( LessUnstable, Increasing ) 0.3870, 0.3480, 0.2649;
+    ( Average, Decreasing ) 0.5531, 0.4466, 0.0003;
+    ( Average, LittleChange ) 0.1478, 0.6994, 0.1527;
+    ( Average, Increasing ) 0.0003, 0.3896, 0.6101;
+    ( MoreUnstable, Decreasing ) 0.2357, 0.3569, 0.4074;
+    ( MoreUnstable, LittleChange ) 0.0003, 0.1028, 0.8969;
+    ( MoreUnstable, Increasing ) 0.0003, 0.0003, 0.9994;
+};
+
+probability ( ScenRel3_4 | Scenario ) {
+    ( A ) 0.9978, 0.0005, 0.0005, 0.0005, 0.0005;
+    ( B ) 0.0002, 0.9991, 0.0002, 0.0002, 0.0002;
+    ( C ) 0.9988, 0.0003, 0.0003, 0.0003, 0.0003;
+    ( D ) 0.0004, 0.0004, 0.9985, 0.0004, 0.0004;
+    ( E ) 0.9991, 0.0002, 0.0002, 0.0002, 0.0002;
+    ( F ) 0.9963, 0.0009, 0.0009, 0.0009, 0.0009;
+    ( G ) 0.0003, 0.0003, 0.0003, 0.9987, 0.0003;
+    ( H ) 0.0005, 0.0005, 0.0005, 0.0005, 0.9981;
+    ( I ) 0.0004, 0.0004, 0.0004, 0.0004, 0.9985;
+    ( J ) 0.0003, 0.0003, 0.0003, 0.9987, 0.0003;
+    ( K ) 0.9990, 0.0002, 0.0002, 0.0002, 0.0002;
+};
+
+probability ( LatestCIN ) {
+    table 0.4045, 0.3991, 0.1484, 0.0480;
+};
+
+probability ( LLIW ) {
+    table 0.1259, 0.3117, 0.3808, 0.1815;
+};
+
+probability ( CurPropConv | LatestCIN, LLIW ) {
+    ( None, Unfavorable ) 0.6955, 0.2836, 0.0203, 0.0006;
+    ( None, Weak ) 0.1151, 0.4817, 0.2998, 0.1033;
+    ( None, Moderate ) 0.0105, 0.1474, 0.3310, 0.5111;
+    ( None, Strong ) 0.0004, 0.0207, 0.1775, 0.8014;
+    ( PartInhibit, Unfavorable ) 0.8855, 0.1049, 0.0090, 0.0006;
+    ( PartInhibit, Weak ) 0.6246, 0.2633, 0.1027, 0.0094;
+    ( PartInhibit, Moderate ) 0.2460, 0.3454, 0.3162, 0.0924;
+    ( PartInhibit, Strong ) 0.0104, 0.1505, 0.3358, 0.5033;
+    ( Stifling, Unfavorable ) 0.9466, 0.0505, 0.0014, 0.0015;
+    ( Stifling, Weak ) 0.7527, 0.2159, 0.0307, 0.0007;
+    ( Stifling, Moderate ) 0.4099, 0.3922, 0.1738, 0.0241;
+    ( Stifling, Strong ) 0.2340, 0.3116, 0.3262, 0.1282;
+    ( TotalInhibit, Unfavorable ) 0.9792, 0.0073, 0.0068, 0.0067;
+    ( TotalInhibit, Weak ) 0.9390, 0.0570, 0.0020, 0.0020;
+    ( TotalInhibit, Moderate ) 0.7541, 0.2057, 0.0386, 0.0016;
+    ( TotalInhibit, Strong ) 0.3930, 0.4431, 0.0823, 0.0816;
+};
+
+probability ( ScnRelPlFcst | Scenario ) {
+    ( A ) 0.9946, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005;
+    ( B ) 0.0002, 0.9977, 0.0002, 0.0002, 0.0002, 0.0002, 0.0002, 0.0002, 0.0002, 0.0002, 0.0002;
+    ( C ) 0.0003, 0.0003, 0.9970, 0.0003, 0.0003, 0.0003, 0.0003, 0.0003, 0.0003, 0.0003, 0.0003;
+    ( D ) 0.0004, 0.0004, 0.0004, 0.9963, 0.0004, 0.0004, 0.0004, 0.0004, 0.0004, 0.0004, 0.0004;
+    ( E ) 0.0002, 0.0002, 0.0002, 0.0002, 0.9977, 0.0002, 0.0002, 0.0002, 0.0002, 0.0002, 0.0002;
+    ( F ) 0.0009, 0.0009, 0.0009, 0.0009, 0.0009, 0.9908, 0.0009, 0.0009, 0.0009, 0.0009, 0.0009;
+    ( G ) 0.0003, 0.0003, 0.0003, 0.0003, 0.0003, 0.0003, 0.9968, 0.0003, 0.0003, 0.0003, 0.0003;
+    ( H ) 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.9954, 0.0005, 0.0005, 0.0005;
+    ( I ) 0.0004, 0.0004, 0.0004, 0.0004, 0.0004, 0.0004, 0.0004, 0.0004, 0.9962, 0.0004, 0.0004;
+    ( J ) 0.0003, 0.0003, 0.0003, 0.0003, 0.0003, 0.0003, 0.0003, 0.0003, 0.0003, 0.9968, 0.0003;
+    ( K ) 0.0002, 0.0002, 0.0002, 0.0002, 0.0002, 0.0002, 0.0002, 0.0002, 0.0002, 0.0002, 0.9976;
+};
+
+probability ( PlainsFcst | CurPropConv, InsSclInScen, CapInScen, ScnRelPlFcst ) {
+    ( None, LessUnstable, LessThanAve, A ) 0.8123, 0.1151, 0.0725;
+    ( None, LessUnstable, LessThanAve, B ) 0.7102, 0.2348, 0.0550;
+    ( None, LessUnstable, LessThanAve, C ) 0.8668, 0.1023, 0.0309;
+    ( None, LessUnstable, LessThanAve, D ) 0.8246, 0.0720, 0.1035;
+    ( None, LessUnstable, LessThanAve, E ) 0.8519, 0.1228, 0.0253;
+    ( None, LessUnstable, LessThanAve, F ) 0.8946, 0.0856, 0.0198;
+    ( None, LessUnstable, LessThanAve, G ) 0.8527, 0.1057, 0.0417;
+    ( None, LessUnstable, LessThanAve, H ) 0.9762, 0.0119, 0.0119;
+    ( None, LessUnstable, LessThanAve, I ) 0.9409, 0.0296, 0.0295;
+    ( None, LessUnstable, LessThanAve, J ) 0.8357, 0.1362, 0.0281;
+    ( None, LessUnstable, LessThanAve, K ) 0.9375, 0.0541, 0.0084;
+    ( None, LessUnstable, Average, A ) 0.5982, 0.2471, 0.1547;
+    ( None, LessUnstable, Average, B ) 0.5291, 0.4483, 0.0227;
+    ( None, LessUnstable, Average, C ) 0.8246, 0.1454, 0.0300;
+    ( None, LessUnstable, Average, D ) 0.9502, 0.0093, 0.0404;
+    ( None, LessUnstable, Average, E ) 0.7936, 0.1747, 0.0318;
+    ( None, LessUnstable, Average, F ) 0.8531, 0.1193, 0.0276;
+    ( None, LessUnstable, Average, G ) 0.8582, 0.1307, 0.0111;
+    ( None, LessUnstable, Average, H ) 0.8908, 0.0966, 0.0126;
+    ( None, LessUnstable, Average, I ) 0.9405, 0.0527, 0.0068;
+    ( None, LessUnstable, Average, J ) 0.9785, 0.0131, 0.0084;
+    ( None, LessUnstable, Average, K ) 0.9052, 0.0852, 0.0096;
+    ( None, LessUnstable, MoreThanAve, A ) 0.8424, 0.1440, 0.0135;
+    ( None, LessUnstable, MoreThanAve, B ) 0.7555, 0.1975, 0.0470;
+    ( None, LessUnstable, MoreThanAve, C ) 0.9837, 0.0096, 0.0067;
+    ( None, LessUnstable, MoreThanAve, D ) 0.8073, 0.1584, 0.0342;
+    ( None, LessUnstable, MoreThanAve, E ) 0.8717, 0.0902, 0.0381;
+    ( None, LessUnstable, MoreThanAve, F ) 0.9532, 0.0234, 0.0234;
+    ( None, LessUnstable, MoreThanAve, G ) 0.8904, 0.0094, 0.1002;
+    ( None, LessUnstable, MoreThanAve, H ) 0.9780, 0.0110, 0.0110;
+    ( None, LessUnstable, MoreThanAve, I ) 0.8804, 0.1132, 0.0064;
+    ( None, LessUnstable, MoreThanAve, J ) 0.9875, 0.0063, 0.0063;
+    ( None, LessUnstable, MoreThanAve, K ) 0.9508, 0.0057, 0.0435;
+    ( None, Average, LessThanAve, A ) 0.5148, 0.2955, 0.1897;
+    ( None, Average, LessThanAve, B ) 0.6188, 0.2640, 0.1171;
+    ( None, Average, LessThanAve, C ) 0.8914, 0.0694, 0.0392;
+    ( None, Average, LessThanAve, D ) 0.7489, 0.2347, 0.0164;
+    ( None, Average, LessThanAve, E ) 0.8099, 0.1243, 0.0658;
+    ( None, Average, LessThanAve, F ) 0.7665, 0.2065, 0.0270;
+    ( None, Average, LessThanAve, G ) 0.8627, 0.1283, 0.0090;
+    ( None, Average, LessThanAve, H ) 0.9062, 0.0176, 0.0762;
+    ( None, Average, LessThanAve, I ) 0.7948, 0.1815, 0.0237;
+    ( None, Average, LessThanAve, J ) 0.6300, 0.2581, 0.1118;
+    ( None, Average, LessThanAve, K ) 0.8996, 0.0642, 0.0362;
+    ( None, Average, Average, A ) 0.3094, 0.2374, 0.4532;
+    ( None, Average, Average, B ) 0.6707, 0.2192, 0.1102;
+    ( None, Average, Average, C ) 0.7365, 0.1716, 0.0918;
+    ( None, Average, Average, D ) 0.9737, 0.0131, 0.0131;
+    ( None, Average, Average, E ) 0.7285, 0.1918, 0.0798;
+    ( None, Average, Average, F ) 0.8981, 0.0509, 0.0509;
+    ( None, Average, Average, G ) 0.7600, 0.1874, 0.0527;
+    ( None, Average, Average, H ) 0.9194, 0.0655, 0.0151;
+    ( None, Average, Average, I ) 0.8122, 0.0680, 0.1199;
+    ( None, Average, Average, J ) 0.7542, 0.2038, 0.0421;
+    ( None, Average, Average, K ) 0.8888, 0.0798, 0.0314;
+    ( None, Average, MoreThanAve, A ) 0.5746, 0.2614, 0.1641;
+    ( None, Average, MoreThanAve, B ) 0.5168, 0.4188, 0.0645;
+    ( None, Average, MoreThanAve, C ) 0.9002, 0.0638, 0.0359;
+    ( None, Average, MoreThanAve, D ) 0.8178, 0.0423, 0.1399;
+    ( None, Average, MoreThanAve, E ) 0.8635, 0.1102, 0.0263;
+    ( None, Average, MoreThanAve, F ) 0.5380, 0.4318, 0.0302;
+    ( None, Average, MoreThanAve, G ) 0.7269, 0.1758, 0.0974;
+    ( None, Average, MoreThanAve, H ) 0.9749, 0.0118, 0.0132;
+    ( None, Average, MoreThanAve, I ) 0.5787, 0.2106, 0.2106;
+    ( None, Average, MoreThanAve, J ) 0.7634, 0.1293, 0.1073;
+    ( None, Average, MoreThanAve, K ) 0.9246, 0.0691, 0.0063;
+    ( None, MoreUnstable, LessThanAve, A ) 0.4102, 0.2632, 0.3266;
+    ( None, MoreUnstable, LessThanAve, B ) 0.4919, 0.3185, 0.1896;
+    ( None, MoreUnstable, LessThanAve, C ) 0.7939, 0.1030, 0.1031;
+    ( None, MoreUnstable, LessThanAve, D ) 0.6368, 0.2159, 0.1474;
+    ( None, MoreUnstable, LessThanAve, E ) 0.7781, 0.2161, 0.0057;
+    ( None, MoreUnstable, LessThanAve, F ) 0.6669, 0.3054, 0.0277;
+    ( None, MoreUnstable, LessThanAve, G ) 0.6334, 0.2336, 0.1330;
+    ( None, MoreUnstable, LessThanAve, H ) 0.7213, 0.2310, 0.0477;
+    ( None, MoreUnstable, LessThanAve, I ) 0.5875, 0.0726, 0.3398;
+    ( None, MoreUnstable, LessThanAve, J ) 0.7295, 0.2242, 0.0463;
+    ( None, MoreUnstable, LessThanAve, K ) 0.8602, 0.0902, 0.0496;
+    ( None, MoreUnstable, Average, A ) 0.1690, 0.3640, 0.4670;
+    ( None, MoreUnstable, Average, B ) 0.4531, 0.2968, 0.2502;
+    ( None, MoreUnstable, Average, C ) 0.5856, 0.2740, 0.1404;
+    ( None, MoreUnstable, Average, D ) 0.7460, 0.0974, 0.1565;
+    ( None, MoreUnstable, Average, E ) 0.6442, 0.2180, 0.1378;
+    ( None, MoreUnstable, Average, F ) 0.6695, 0.3029, 0.0276;
+    ( None, MoreUnstable, Average, G ) 0.5224, 0.3273, 0.1502;
+    ( None, MoreUnstable, Average, H ) 0.8570, 0.0716, 0.0714;
+    ( None, MoreUnstable, Average, I ) 0.6357, 0.0721, 0.2922;
+    ( None, MoreUnstable, Average, J ) 0.7220, 0.2152, 0.0628;
+    ( None, MoreUnstable, Average, K ) 0.8724, 0.0315, 0.0960;
+    ( None, MoreUnstable, MoreThanAve, A ) 0.2165, 0.1577, 0.6258;
+    ( None, MoreUnstable, MoreThanAve, B ) 0.4296, 0.0993, 0.4711;
+    ( None, MoreUnstable, MoreThanAve, C ) 0.6911, 0.0798, 0.2291;
+    ( None, MoreUnstable, MoreThanAve, D ) 0.6023, 0.2008, 0.1969;
+    ( None, MoreUnstable, MoreThanAve, E ) 0.4600, 0.2864, 0.2536;
+    ( None, MoreUnstable, MoreThanAve, F ) 0.6030, 0.3038, 0.0932;
+    ( None, MoreUnstable, MoreThanAve, G ) 0.7209, 0.2395, 0.0396;
+    ( None, MoreUnstable, MoreThanAve, H ) 0.9046, 0.0892, 0.0062;
+    ( None, MoreUnstable, MoreThanAve, I ) 0.4405, 0.1893, 0.3702;
+    ( None, MoreUnstable, MoreThanAve, J ) 0.8337, 0.0569, 0.1094;
+    ( None, MoreUnstable, MoreThanAve, K ) 0.8972, 0.0577, 0.0451;
+    ( Slight, LessUnstable, LessThanAve, A ) 0.7374, 0.0860, 0.1766;
+    ( Slight, LessUnstable, LessThanAve, B ) 0.6628, 0.2740, 0.0632;
+    ( Slight, LessUnstable, LessThanAve, C ) 0.8393, 0.1473, 0.0134;
+    ( Slight, LessUnstable, LessThanAve, D ) 0.9801, 0.0100, 0.0100;
+    ( Slight, LessUnstable, LessThanAve, E ) 0.7777, 0.1676, 0.0547;
+    ( Slight, LessUnstable, LessThanAve, F ) 0.8882, 0.0908, 0.0210;
+    ( Slight, LessUnstable, LessThanAve, G ) 0.7565, 0.1217, 0.1217;
+    ( Slight, LessUnstable, LessThanAve, H ) 0.9678, 0.0161, 0.0161;
+    ( Slight, LessUnstable, LessThanAve, I ) 0.9260, 0.0601, 0.0139;
+    ( Slight, LessUnstable, LessThanAve, J ) 0.8317, 0.0870, 0.0813;
+    ( Slight, LessUnstable, LessThanAve, K ) 0.8508, 0.1371, 0.0122;
+    ( Slight, LessUnstable, Average, A ) 0.4768, 0.3050, 0.2182;
+    ( Slight, LessUnstable, Average, B ) 0.5507, 0.3465, 0.1027;
+    ( Slight, LessUnstable, Average, C ) 0.7647, 0.1743, 0.0610;
+    ( Slight, LessUnstable, Average, D ) 0.9622, 0.0189, 0.0189;
+    ( Slight, LessUnstable, Average, E ) 0.8859, 0.1042, 0.0099;
+    ( Slight, LessUnstable, Average, F ) 0.8201, 0.1461, 0.0338;
+    ( Slight, LessUnstable, Average, G ) 0.7410, 0.1655, 0.0936;
+    ( Slight, LessUnstable, Average, H ) 0.8037, 0.1597, 0.0366;
+    ( Slight, LessUnstable, Average, I ) 0.7388, 0.1541, 0.1071;
+    ( Slight, LessUnstable, Average, J ) 0.7987, 0.1617, 0.0396;
+    ( Slight, LessUnstable, Average, K ) 0.8120, 0.1757, 0.0122;
+    ( Slight, LessUnstable, MoreThanAve, A ) 0.6030, 0.2140, 0.1830;
+    ( Slight, LessUnstable, MoreThanAve, B ) 0.6119, 0.3341, 0.0541;
+    ( Slight, LessUnstable, MoreThanAve, C ) 0.8052, 0.1398, 0.0549;
+    ( Slight, LessUnstable, MoreThanAve, D ) 0.8197, 0.1145, 0.0658;
+    ( Slight, LessUnstable, MoreThanAve, E ) 0.8095, 0.1560, 0.0345;
+    ( Slight, LessUnstable, MoreThanAve, F ) 0.4783, 0.3333, 0.1884;
+    ( Slight, LessUnstable, MoreThanAve, G ) 0.7388, 0.1335, 0.1278;
+    ( Slight, LessUnstable, MoreThanAve, H ) 0.6846, 0.1577, 0.1577;
+    ( Slight, LessUnstable, MoreThanAve, I ) 0.8164, 0.1738, 0.0098;
+    ( Slight, LessUnstable, MoreThanAve, J ) 0.8307, 0.1602, 0.0091;
+    ( Slight, LessUnstable, MoreThanAve, K ) 0.9314, 0.0079, 0.0607;
+    ( Slight, Average, LessThanAve, A ) 0.2319, 0.3407, 0.4274;
+    ( Slight, Average, LessThanAve, B ) 0.5500, 0.3436, 0.1064;
+    ( Slight, Average, LessThanAve, C ) 0.8084, 0.1227, 0.0690;
+    ( Slight, Average, LessThanAve, D ) 0.7405, 0.1862, 0.0734;
+    ( Slight, Average, LessThanAve, E ) 0.6713, 0.2156, 0.1131;
+    ( Slight, Average, LessThanAve, F ) 0.7637, 0.2166, 0.0197;
+    ( Slight, Average, LessThanAve, G ) 0.8841, 0.1067, 0.0093;
+    ( Slight, Average, LessThanAve, H ) 0.7946, 0.1474, 0.0581;
+    ( Slight, Average, LessThanAve, I ) 0.5017, 0.4001, 0.0982;
+    ( Slight, Average, LessThanAve, J ) 0.5649, 0.1130, 0.3221;
+    ( Slight, Average, LessThanAve, K ) 0.8704, 0.1006, 0.0290;
+    ( Slight, Average, Average, A ) 0.0339, 0.5939, 0.3722;
+    ( Slight, Average, Average, B ) 0.5632, 0.2578, 0.1790;
+    ( Slight, Average, Average, C ) 0.7888, 0.1063, 0.1049;
+    ( Slight, Average, Average, D ) 0.7238, 0.1799, 0.0963;
+    ( Slight, Average, Average, E ) 0.6533, 0.1483, 0.1985;
+    ( Slight, Average, Average, F ) 0.7287, 0.2203, 0.0509;
+    ( Slight, Average, Average, G ) 0.5973, 0.3287, 0.0740;
+    ( Slight, Average, Average, H ) 0.7819, 0.1929, 0.0252;
+    ( Slight, Average, Average, I ) 0.4228, 0.2215, 0.3557;
+    ( Slight, Average, Average, J ) 0.7528, 0.2339, 0.0133;
+    ( Slight, Average, Average, K ) 0.8479, 0.1422, 0.0099;
+    ( Slight, Average, MoreThanAve, A ) 0.4063, 0.2077, 0.3860;
+    ( Slight, Average, MoreThanAve, B ) 0.6335, 0.1694, 0.1971;
+    ( Slight, Average, MoreThanAve, C ) 0.7155, 0.0863, 0.1982;
+    ( Slight, Average, MoreThanAve, D ) 0.6620, 0.1641, 0.1738;
+    ( Slight, Average, MoreThanAve, E ) 0.5415, 0.1626, 0.2959;
+    ( Slight, Average, MoreThanAve, F ) 0.7973, 0.1646, 0.0380;
+    ( Slight, Average, MoreThanAve, G ) 0.5240, 0.2691, 0.2069;
+    ( Slight, Average, MoreThanAve, H ) 0.8045, 0.1806, 0.0149;
+    ( Slight, Average, MoreThanAve, I ) 0.5166, 0.2692, 0.2141;
+    ( Slight, Average, MoreThanAve, J ) 0.6253, 0.1875, 0.1872;
+    ( Slight, Average, MoreThanAve, K ) 0.8979, 0.0369, 0.0652;
+    ( Slight, MoreUnstable, LessThanAve, A ) 0.3783, 0.1214, 0.5002;
+    ( Slight, MoreUnstable, LessThanAve, B ) 0.4533, 0.3237, 0.2229;
+    ( Slight, MoreUnstable, LessThanAve, C ) 0.5082, 0.3330, 0.1588;
+    ( Slight, MoreUnstable, LessThanAve, D ) 0.5895, 0.1278, 0.2827;
+    ( Slight, MoreUnstable, LessThanAve, E ) 0.6063, 0.2326, 0.1611;
+    ( Slight, MoreUnstable, LessThanAve, F ) 0.7060, 0.1475, 0.1465;
+    ( Slight, MoreUnstable, LessThanAve, G ) 0.4167, 0.3729, 0.2104;
+    ( Slight, MoreUnstable, LessThanAve, H ) 0.7684, 0.1158, 0.1158;
+    ( Slight, MoreUnstable, LessThanAve, I ) 0.4458, 0.3403, 0.2138;
+    ( Slight, MoreUnstable, LessThanAve, J ) 0.5578, 0.3231, 0.1191;
+    ( Slight, MoreUnstable, LessThanAve, K ) 0.7068, 0.2588, 0.0344;
+    ( Slight, MoreUnstable, Average, A ) 0.4332, 0.2317, 0.3351;
+    ( Slight, MoreUnstable, Average, B ) 0.3795, 0.3463, 0.2742;
+    ( Slight, MoreUnstable, Average, C ) 0.3743, 0.2496, 0.3760;
+    ( Slight, MoreUnstable, Average, D ) 0.4065, 0.2968, 0.2968;
+    ( Slight, MoreUnstable, Average, E ) 0.6364, 0.2055, 0.1581;
+    ( Slight, MoreUnstable, Average, F ) 0.7614, 0.2110, 0.0276;
+    ( Slight, MoreUnstable, Average, G ) 0.5591, 0.2620, 0.1789;
+    ( Slight, MoreUnstable, Average, H ) 0.6491, 0.2002, 0.1507;
+    ( Slight, MoreUnstable, Average, I ) 0.2684, 0.3932, 0.3384;
+    ( Slight, MoreUnstable, Average, J ) 0.6994, 0.1518, 0.1488;
+    ( Slight, MoreUnstable, Average, K ) 0.6635, 0.2444, 0.0921;
+    ( Slight, MoreUnstable, MoreThanAve, A ) 0.2405, 0.1289, 0.6306;
+    ( Slight, MoreUnstable, MoreThanAve, B ) 0.1970, 0.2844, 0.5186;
+    ( Slight, MoreUnstable, MoreThanAve, C ) 0.5549, 0.1736, 0.2715;
+    ( Slight, MoreUnstable, MoreThanAve, D ) 0.3859, 0.2751, 0.3390;
+    ( Slight, MoreUnstable, MoreThanAve, E ) 0.5226, 0.2451, 0.2323;
+    ( Slight, MoreUnstable, MoreThanAve, F ) 0.6528, 0.3244, 0.0227;
+    ( Slight, MoreUnstable, MoreThanAve, G ) 0.4264, 0.4203, 0.1533;
+    ( Slight, MoreUnstable, MoreThanAve, H ) 0.7816, 0.1523, 0.0661;
+    ( Slight, MoreUnstable, MoreThanAve, I ) 0.2599, 0.3976, 0.3424;
+    ( Slight, MoreUnstable, MoreThanAve, J ) 0.6540, 0.1208, 0.2252;
+    ( Slight, MoreUnstable, MoreThanAve, K ) 0.8254, 0.1383, 0.0363;
+    ( Moderate, LessUnstable, LessThanAve, A ) 0.5058, 0.3425, 0.1518;
+    ( Moderate, LessUnstable, LessThanAve, B ) 0.3625, 0.5295, 0.1080;
+    ( Moderate, LessUnstable, LessThanAve, C ) 0.7922, 0.1317, 0.0761;
+    ( Moderate, LessUnstable, LessThanAve, D ) 0.7091, 0.1715, 0.1195;
+    ( Moderate, LessUnstable, LessThanAve, E ) 0.7045, 0.2371, 0.0584;
+    ( Moderate, LessUnstable, LessThanAve, F ) 0.4911, 0.4501, 0.0588;
+    ( Moderate, LessUnstable, LessThanAve, G ) 0.6554, 0.1972, 0.1474;
+    ( Moderate, LessUnstable, LessThanAve, H ) 0.8898, 0.0895, 0.0207;
+    ( Moderate, LessUnstable, LessThanAve, I ) 0.7082, 0.1611, 0.1307;
+    ( Moderate, LessUnstable, LessThanAve, J ) 0.8139, 0.0649, 0.1213;
+    ( Moderate, LessUnstable, LessThanAve, K ) 0.8831, 0.1075, 0.0094;
+    ( Moderate, LessUnstable, Average, A ) 0.3530, 0.2770, 0.3700;
+    ( Moderate, LessUnstable, Average, B ) 0.2835, 0.4412, 0.2753;
+    ( Moderate, LessUnstable, Average, C ) 0.5995, 0.3432, 0.0573;
+    ( Moderate, LessUnstable, Average, D ) 0.5568, 0.2731, 0.1701;
+    ( Moderate, LessUnstable, Average, E ) 0.6322, 0.2146, 0.1531;
+    ( Moderate, LessUnstable, Average, F ) 0.4343, 0.5353, 0.0304;
+    ( Moderate, LessUnstable, Average, G ) 0.5196, 0.4095, 0.0710;
+    ( Moderate, LessUnstable, Average, H ) 0.9503, 0.0249, 0.0248;
+    ( Moderate, LessUnstable, Average, I ) 0.8555, 0.1278, 0.0167;
+    ( Moderate, LessUnstable, Average, J ) 0.6073, 0.2877, 0.1050;
+    ( Moderate, LessUnstable, Average, K ) 0.8174, 0.0877, 0.0949;
+    ( Moderate, LessUnstable, MoreThanAve, A ) 0.2054, 0.6541, 0.1405;
+    ( Moderate, LessUnstable, MoreThanAve, B ) 0.4301, 0.5089, 0.0609;
+    ( Moderate, LessUnstable, MoreThanAve, C ) 0.9181, 0.0726, 0.0093;
+    ( Moderate, LessUnstable, MoreThanAve, D ) 0.7569, 0.1983, 0.0447;
+    ( Moderate, LessUnstable, MoreThanAve, E ) 0.5033, 0.3269, 0.1698;
+    ( Moderate, LessUnstable, MoreThanAve, F ) 0.5539, 0.4074, 0.0386;
+    ( Moderate, LessUnstable, MoreThanAve, G ) 0.6032, 0.2839, 0.1128;
+    ( Moderate, LessUnstable, MoreThanAve, H ) 0.7915, 0.1332, 0.0753;
+    ( Moderate, LessUnstable, MoreThanAve, I ) 0.6713, 0.1264, 0.2023;
+    ( Moderate, LessUnstable, MoreThanAve, J ) 0.6734, 0.2707, 0.0559;
+    ( Moderate, LessUnstable, MoreThanAve, K ) 0.7884, 0.1352, 0.0764;
+    ( Moderate, Average, LessThanAve, A ) 0.1553, 0.5318, 0.3128;
+    ( Moderate, Average, LessThanAve, B ) 0.5494, 0.2676, 0.1830;
+    ( Moderate, Average, LessThanAve, C ) 0.6564, 0.1499, 0.1937;
+    ( Moderate, Average, LessThanAve, D ) 0.5854, 0.1801, 0.2345;
+    ( Moderate, Average, LessThanAve, E ) 0.6148, 0.3036, 0.0817;
+    ( Moderate, Average, LessThanAve, F ) 0.8585, 0.0707, 0.0708;
+    ( Moderate, Average, LessThanAve, G ) 0.5560, 0.3152, 0.1288;
+    ( Moderate, Average, LessThanAve, H ) 0.8406, 0.1410, 0.0184;
+    ( Moderate, Average, LessThanAve, I ) 0.3902, 0.2744, 0.3354;
+    ( Moderate, Average, LessThanAve, J ) 0.3702, 0.3563, 0.2735;
+    ( Moderate, Average, LessThanAve, K ) 0.8445, 0.0994, 0.0562;
+    ( Moderate, Average, Average, A ) 0.1882, 0.6220, 0.1899;
+    ( Moderate, Average, Average, B ) 0.3595, 0.3571, 0.2834;
+    ( Moderate, Average, Average, C ) 0.5328, 0.2336, 0.2336;
+    ( Moderate, Average, Average, D ) 0.6090, 0.2304, 0.1606;
+    ( Moderate, Average, Average, E ) 0.4379, 0.3783, 0.1838;
+    ( Moderate, Average, Average, F ) 0.7341, 0.2160, 0.0499;
+    ( Moderate, Average, Average, G ) 0.3154, 0.5972, 0.0875;
+    ( Moderate, Average, Average, H ) 0.9225, 0.0393, 0.0382;
+    ( Moderate, Average, Average, I ) 0.1741, 0.5453, 0.2806;
+    ( Moderate, Average, Average, J ) 0.7167, 0.1846, 0.0987;
+    ( Moderate, Average, Average, K ) 0.7488, 0.1713, 0.0799;
+    ( Moderate, Average, MoreThanAve, A ) 0.0710, 0.6664, 0.2626;
+    ( Moderate, Average, MoreThanAve, B ) 0.1514, 0.6671, 0.1815;
+    ( Moderate, Average, MoreThanAve, C ) 0.4986, 0.3587, 0.1426;
+    ( Moderate, Average, MoreThanAve, D ) 0.4006, 0.4800, 0.1193;
+    ( Moderate, Average, MoreThanAve, E ) 0.5120, 0.2068, 0.2812;
+    ( Moderate, Average, MoreThanAve, F ) 0.5779, 0.3945, 0.0276;
+    ( Moderate, Average, MoreThanAve, G ) 0.3631, 0.3973, 0.2396;
+    ( Moderate, Average, MoreThanAve, H ) 0.5920, 0.2162, 0.1918;
+    ( Moderate, Average, MoreThanAve, I ) 0.2981, 0.4624, 0.2396;
+    ( Moderate, Average, MoreThanAve, J ) 0.7540, 0.0421, 0.2039;
+    ( Moderate, Average, MoreThanAve, K ) 0.6712, 0.2797, 0.0491;
+    ( Moderate, MoreUnstable, LessThanAve, A ) 0.0462, 0.4382, 0.5156;
+    ( Moderate, MoreUnstable, LessThanAve, B ) 0.2498, 0.3523, 0.3979;
+    ( Moderate, MoreUnstable, LessThanAve, C ) 0.4880, 0.2524, 0.2596;
+    ( Moderate, MoreUnstable, LessThanAve, D ) 0.4730, 0.2909, 0.2360;
+    ( Moderate, MoreUnstable, LessThanAve, E ) 0.5432, 0.3590, 0.0978;
+    ( Moderate, MoreUnstable, LessThanAve, F ) 0.6675, 0.2944, 0.0382;
+    ( Moderate, MoreUnstable, LessThanAve, G ) 0.1351, 0.6227, 0.2421;
+    ( Moderate, MoreUnstable, LessThanAve, H ) 0.4842, 0.4135, 0.1023;
+    ( Moderate, MoreUnstable, LessThanAve, I ) 0.2914, 0.3642, 0.3444;
+    ( Moderate, MoreUnstable, LessThanAve, J ) 0.4399, 0.2630, 0.2972;
+    ( Moderate, MoreUnstable, LessThanAve, K ) 0.5418, 0.3695, 0.0887;
+    ( Moderate, MoreUnstable, Average, A ) 0.3334, 0.0436, 0.6231;
+    ( Moderate, MoreUnstable, Average, B ) 0.1146, 0.4094, 0.4760;
+    ( Moderate, MoreUnstable, Average, C ) 0.3832, 0.4818, 0.1350;
+    ( Moderate, MoreUnstable, Average, D ) 0.3497, 0.2411, 0.4092;
+    ( Moderate, MoreUnstable, Average, E ) 0.2838, 0.3718, 0.3444;
+    ( Moderate, MoreUnstable, Average, F ) 0.6319, 0.3374, 0.0307;
+    ( Moderate, MoreUnstable, Average, G ) 0.2045, 0.7485, 0.0471;
+    ( Moderate, MoreUnstable, Average, H ) 0.4321, 0.3804, 0.1875;
+    ( Moderate, MoreUnstable, Average, I ) 0.0830, 0.3025, 0.6146;
+    ( Moderate, MoreUnstable, Average, J ) 0.3318, 0.4985, 0.1696;
+    ( Moderate, MoreUnstable, Average, K ) 0.6250, 0.2072, 0.1678;
+    ( Moderate, MoreUnstable, MoreThanAve, A ) 0.2076, 0.0818, 0.7106;
+    ( Moderate, MoreUnstable, MoreThanAve, B ) 0.1998, 0.3582, 0.4420;
+    ( Moderate, MoreUnstable, MoreThanAve, C ) 0.4296, 0.3579, 0.2124;
+    ( Moderate, MoreUnstable, MoreThanAve, D ) 0.1900, 0.2405, 0.5696;
+    ( Moderate, MoreUnstable, MoreThanAve, E ) 0.2329, 0.3941, 0.3730;
+    ( Moderate, MoreUnstable, MoreThanAve, F ) 0.6315, 0.3423, 0.0262;
+    ( Moderate, MoreUnstable, MoreThanAve, G ) 0.3299, 0.5273, 0.1428;
+    ( Moderate, MoreUnstable, MoreThanAve, H ) 0.3927, 0.4875, 0.1198;
+    ( Moderate, MoreUnstable, MoreThanAve, I ) 0.2450, 0.4865, 0.2685;
+    ( Moderate, MoreUnstable, MoreThanAve, J ) 0.5275, 0.2232, 0.2493;
+    ( Moderate, MoreUnstable, MoreThanAve, K ) 0.3101, 0.2626, 0.4273;
+    ( Strong, LessUnstable, LessThanAve, A ) 0.2937, 0.5427, 0.1636;
+    ( Strong, LessUnstable, LessThanAve, B ) 0.3462, 0.4678, 0.1860;
+    ( Strong, LessUnstable, LessThanAve, C ) 0.6499, 0.3041, 0.0460;
+    ( Strong, LessUnstable, LessThanAve, D ) 0.6847, 0.1510, 0.1642;
+    ( Strong, LessUnstable, LessThanAve, E ) 0.6370, 0.3528, 0.0102;
+    ( Strong, LessUnstable, LessThanAve, F ) 0.5943, 0.3167, 0.0890;
+    ( Strong, LessUnstable, LessThanAve, G ) 0.4071, 0.4363, 0.1567;
+    ( Strong, LessUnstable, LessThanAve, H ) 0.7281, 0.1951, 0.0769;
+    ( Strong, LessUnstable, LessThanAve, I ) 0.5484, 0.3692, 0.0825;
+    ( Strong, LessUnstable, LessThanAve, J ) 0.7024, 0.2526, 0.0450;
+    ( Strong, LessUnstable, LessThanAve, K ) 0.5247, 0.3572, 0.1181;
+    ( Strong, LessUnstable, Average, A ) 0.4062, 0.3907, 0.2032;
+    ( Strong, LessUnstable, Average, B ) 0.4037, 0.2545, 0.3418;
+    ( Strong, LessUnstable, Average, C ) 0.6912, 0.1187, 0.1901;
+    ( Strong, LessUnstable, Average, D ) 0.6234, 0.2312, 0.1455;
+    ( Strong, LessUnstable, Average, E ) 0.5557, 0.3380, 0.1064;
+    ( Strong, LessUnstable, Average, F ) 0.7212, 0.1394, 0.1394;
+    ( Strong, LessUnstable, Average, G ) 0.3134, 0.4913, 0.1952;
+    ( Strong, LessUnstable, Average, H ) 0.8383, 0.1314, 0.0304;
+    ( Strong, LessUnstable, Average, I ) 0.4461, 0.3216, 0.2323;
+    ( Strong, LessUnstable, Average, J ) 0.5445, 0.3331, 0.1224;
+    ( Strong, LessUnstable, Average, K ) 0.6808, 0.1894, 0.1299;
+    ( Strong, LessUnstable, MoreThanAve, A ) 0.0936, 0.5491, 0.3573;
+    ( Strong, LessUnstable, MoreThanAve, B ) 0.4034, 0.3152, 0.2814;
+    ( Strong, LessUnstable, MoreThanAve, C ) 0.5111, 0.3524, 0.1365;
+    ( Strong, LessUnstable, MoreThanAve, D ) 0.6903, 0.1574, 0.1522;
+    ( Strong, LessUnstable, MoreThanAve, E ) 0.3723, 0.4133, 0.2144;
+    ( Strong, LessUnstable, MoreThanAve, F ) 0.5589, 0.4043, 0.0368;
+    ( Strong, LessUnstable, MoreThanAve, G ) 0.3118, 0.5366, 0.1516;
+    ( Strong, LessUnstable, MoreThanAve, H ) 0.8220, 0.1589, 0.0191;
+    ( Strong, LessUnstable, MoreThanAve, I ) 0.6746, 0.2463, 0.0792;
+    ( Strong, LessUnstable, MoreThanAve, J ) 0.4999, 0.2938, 0.2063;
+    ( Strong, LessUnstable, MoreThanAve, K ) 0.7633, 0.2239, 0.0128;
+    ( Strong, Average, LessThanAve, A ) 0.2960, 0.4753, 0.2286;
+    ( Strong, Average, LessThanAve, B ) 0.2378, 0.4979, 0.2643;
+    ( Strong, Average, LessThanAve, C ) 0.3314, 0.4076, 0.2610;
+    ( Strong, Average, LessThanAve, D ) 0.3536, 0.3428, 0.3037;
+    ( Strong, Average, LessThanAve, E ) 0.2542, 0.6007, 0.1451;
+    ( Strong, Average, LessThanAve, F ) 0.6536, 0.2908, 0.0556;
+    ( Strong, Average, LessThanAve, G ) 0.4826, 0.1072, 0.4102;
+    ( Strong, Average, LessThanAve, H ) 0.2947, 0.5415, 0.1638;
+    ( Strong, Average, LessThanAve, I ) 0.2559, 0.6433, 0.1008;
+    ( Strong, Average, LessThanAve, J ) 0.5175, 0.3669, 0.1156;
+    ( Strong, Average, LessThanAve, K ) 0.7747, 0.1809, 0.0444;
+    ( Strong, Average, Average, A ) 0.3529, 0.5196, 0.1275;
+    ( Strong, Average, Average, B ) 0.3817, 0.2460, 0.3723;
+    ( Strong, Average, Average, C ) 0.4614, 0.2287, 0.3099;
+    ( Strong, Average, Average, D ) 0.3907, 0.1273, 0.4820;
+    ( Strong, Average, Average, E ) 0.2790, 0.4165, 0.3044;
+    ( Strong, Average, Average, F ) 0.8459, 0.0770, 0.0770;
+    ( Strong, Average, Average, G ) 0.2275, 0.6508, 0.1217;
+    ( Strong, Average, Average, H ) 0.5593, 0.0509, 0.3898;
+    ( Strong, Average, Average, I ) 0.2402, 0.3519, 0.4078;
+    ( Strong, Average, Average, J ) 0.6755, 0.1912, 0.1333;
+    ( Strong, Average, Average, K ) 0.5537, 0.3390, 0.1074;
+    ( Strong, Average, MoreThanAve, A ) 0.1935, 0.6972, 0.1092;
+    ( Strong, Average, MoreThanAve, B ) 0.1718, 0.5282, 0.3000;
+    ( Strong, Average, MoreThanAve, C ) 0.4591, 0.2499, 0.2910;
+    ( Strong, Average, MoreThanAve, D ) 0.4694, 0.1647, 0.3659;
+    ( Strong, Average, MoreThanAve, E ) 0.3786, 0.5090, 0.1125;
+    ( Strong, Average, MoreThanAve, F ) 0.5954, 0.3708, 0.0338;
+    ( Strong, Average, MoreThanAve, G ) 0.0559, 0.7164, 0.2277;
+    ( Strong, Average, MoreThanAve, H ) 0.5934, 0.2958, 0.1108;
+    ( Strong, Average, MoreThanAve, I ) 0.3333, 0.3333, 0.3333;
+    ( Strong, Average, MoreThanAve, J ) 0.5314, 0.1357, 0.3329;
+    ( Strong, Average, MoreThanAve, K ) 0.4064, 0.4409, 0.1527;
+    ( Strong, MoreUnstable, LessThanAve, A ) 0.1961, 0.2937, 0.5101;
+    ( Strong, MoreUnstable, LessThanAve, B ) 0.1799, 0.4403, 0.3798;
+    ( Strong, MoreUnstable, LessThanAve, C ) 0.2802, 0.2451, 0.4747;
+    ( Strong, MoreUnstable, LessThanAve, D ) 0.4167, 0.2198, 0.3635;
+    ( Strong, MoreUnstable, LessThanAve, E ) 0.2632, 0.5167, 0.2201;
+    ( Strong, MoreUnstable, LessThanAve, F ) 0.4085, 0.5618, 0.0296;
+    ( Strong, MoreUnstable, LessThanAve, G ) 0.1696, 0.6608, 0.1696;
+    ( Strong, MoreUnstable, LessThanAve, H ) 0.5309, 0.2345, 0.2345;
+    ( Strong, MoreUnstable, LessThanAve, I ) 0.1798, 0.2157, 0.6045;
+    ( Strong, MoreUnstable, LessThanAve, J ) 0.0772, 0.3248, 0.5981;
+    ( Strong, MoreUnstable, LessThanAve, K ) 0.5152, 0.3592, 0.1256;
+    ( Strong, MoreUnstable, Average, A ) 0.0943, 0.1227, 0.7830;
+    ( Strong, MoreUnstable, Average, B ) 0.2052, 0.2939, 0.5009;
+    ( Strong, MoreUnstable, Average, C ) 0.1650, 0.3829, 0.4521;
+    ( Strong, MoreUnstable, Average, D ) 0.3180, 0.3174, 0.3645;
+    ( Strong, MoreUnstable, Average, E ) 0.1989, 0.3658, 0.4352;
+    ( Strong, MoreUnstable, Average, F ) 0.5443, 0.2911, 0.1646;
+    ( Strong, MoreUnstable, Average, G ) 0.1005, 0.6244, 0.2751;
+    ( Strong, MoreUnstable, Average, H ) 0.4300, 0.3682, 0.2018;
+    ( Strong, MoreUnstable, Average, I ) 0.2232, 0.4850, 0.2918;
+    ( Strong, MoreUnstable, Average, J ) 0.3432, 0.3136, 0.3431;
+    ( Strong, MoreUnstable, Average, K ) 0.5708, 0.2889, 0.1403;
+    ( Strong, MoreUnstable, MoreThanAve, A ) 0.1009, 0.1012, 0.7979;
+    ( Strong, MoreUnstable, MoreThanAve, B ) 0.1919, 0.4168, 0.3913;
+    ( Strong, MoreUnstable, MoreThanAve, C ) 0.1495, 0.3438, 0.5067;
+    ( Strong, MoreUnstable, MoreThanAve, D ) 0.0769, 0.4452, 0.4779;
+    ( Strong, MoreUnstable, MoreThanAve, E ) 0.1012, 0.4912, 0.4076;
+    ( Strong, MoreUnstable, MoreThanAve, F ) 0.5016, 0.4285, 0.0699;
+    ( Strong, MoreUnstable, MoreThanAve, G ) 0.0269, 0.7437, 0.2294;
+    ( Strong, MoreUnstable, MoreThanAve, H ) 0.2920, 0.5149, 0.1931;
+    ( Strong, MoreUnstable, MoreThanAve, I ) 0.3317, 0.2445, 0.4238;
+    ( Strong, MoreUnstable, MoreThanAve, J ) 0.2863, 0.2760, 0.4377;
+    ( Strong, MoreUnstable, MoreThanAve, K ) 0.4921, 0.2881, 0.2199;
+};
+
+probability ( N34StarFcst | ScenRel3_4, PlainsFcst ) {
+    ( ACEFK, XNIL ) 0.9342, 0.0554, 0.0103;
+    ( ACEFK, SIG ) 0.0556, 0.9090, 0.0354;
+    ( ACEFK, SVR ) 0.0153, 0.0495, 0.9352;
+    ( B, XNIL ) 0.9820, 0.0175, 0.0005;
+    ( B, SIG ) 0.0341, 0.9407, 0.0252;
+    ( B, SVR ) 0.0011, 0.0592, 0.9398;
+    ( D, XNIL ) 0.9139, 0.0684, 0.0177;
+    ( D, SIG ) 0.0021, 0.9417, 0.0563;
+    ( D, SVR ) 0.0021, 0.0089, 0.9890;
+    ( GJ, XNIL ) 0.9225, 0.0569, 0.0206;
+    ( GJ, SIG ) 0.0204, 0.9150, 0.0646;
+    ( GJ, SVR ) 0.0012, 0.0468, 0.9519;
+    ( HI, XNIL ) 0.9880, 0.0117, 0.0003;
+    ( HI, SIG ) 0.0983, 0.8767, 0.0251;
+    ( HI, SVR ) 0.0428, 0.0774, 0.8798;
+};
+
+probability ( R5Fcst | MountainFcst, N34StarFcst ) {
+    ( XNIL, XNIL ) 0.9997, 0.0001, 0.0001;
+    ( XNIL, SIG ) 0.0003, 0.9994, 0.0003;
+    ( XNIL, SVR ) 0.0005, 0.0005, 0.9990;
+    ( SIG, XNIL ) 0.0001, 0.9997, 0.0001;
+    ( SIG, SIG ) 0.0003, 0.9994, 0.0003;
+    ( SIG, SVR ) 0.0005, 0.0005, 0.9991;
+    ( SVR, XNIL ) 0.0003, 0.0003, 0.9994;
+    ( SVR, SIG ) 0.0007, 0.0007, 0.9987;
+    ( SVR, SVR ) 0.0011, 0.0011, 0.9978;
+};
+
+probability ( Dewpoints | Scenario ) {
+    ( A ) 0.0459, 0.0350, 0.1838, 0.0368, 0.1929, 0.2963, 0.2092;
+    ( B ) 0.0484, 0.0783, 0.1494, 0.0997, 0.3024, 0.2634, 0.0584;
+    ( C ) 0.4120, 0.2414, 0.0003, 0.1395, 0.0528, 0.0154, 0.1385;
+    ( D ) 0.1016, 0.2460, 0.1633, 0.0658, 0.3522, 0.0399, 0.0312;
+    ( E ) 0.1462, 0.1956, 0.2072, 0.1832, 0.1106, 0.1029, 0.0543;
+    ( F ) 0.0009, 0.0009, 0.0009, 0.0009, 0.0009, 0.9698, 0.0255;
+    ( G ) 0.4848, 0.2735, 0.1647, 0.0174, 0.0249, 0.0003, 0.0345;
+    ( H ) 0.0005, 0.0219, 0.0908, 0.0464, 0.4950, 0.2164, 0.1291;
+    ( I ) 0.0004, 0.0242, 0.7296, 0.0004, 0.1896, 0.0217, 0.0342;
+    ( J ) 0.0871, 0.4515, 0.0946, 0.0453, 0.2800, 0.0185, 0.0228;
+    ( K ) 0.0961, 0.1034, 0.1010, 0.1993, 0.0599, 0.0977, 0.3427;
+};
+
+probability ( LowLLapse | Scenario ) {
+    ( A ) 0.0491, 0.2990, 0.3116, 0.3403;
+    ( B ) 0.0593, 0.2926, 0.3072, 0.3409;
+    ( C ) 0.3542, 0.4622, 0.1343, 0.0493;
+    ( D ) 0.4149, 0.3808, 0.1284, 0.0760;
+    ( E ) 0.4410, 0.3459, 0.1618, 0.0513;
+    ( F ) 0.0040, 0.3683, 0.4150, 0.2126;
+    ( G ) 0.7696, 0.1988, 0.0313, 0.0003;
+    ( H ) 0.0005, 0.0142, 0.3240, 0.6613;
+    ( I ) 0.2159, 0.4063, 0.2985, 0.0793;
+    ( J ) 0.1550, 0.3940, 0.3396, 0.1113;
+    ( K ) 0.0830, 0.3952, 0.3635, 0.1584;
+};
+
+probability ( MeanRH | Scenario ) {
+    ( A ) 0.3116, 0.4871, 0.2013;
+    ( B ) 0.3860, 0.4270, 0.1870;
+    ( C ) 0.0486, 0.4360, 0.5154;
+    ( D ) 0.1045, 0.4918, 0.4036;
+    ( E ) 0.0517, 0.6605, 0.2877;
+    ( F ) 0.9982, 0.0009, 0.0009;
+    ( G ) 0.0003, 0.0768, 0.9229;
+    ( H ) 0.4024, 0.5634, 0.0342;
+    ( I ) 0.1974, 0.4406, 0.3620;
+    ( J ) 0.0410, 0.5496, 0.4094;
+    ( K ) 0.2020, 0.3884, 0.4095;
+};
+
+probability ( MidLLapse | Scenario ) {
+    ( A ) 0.2256, 0.5669, 0.2075;
+    ( B ) 0.2523, 0.5204, 0.2273;
+    ( C ) 0.3955, 0.3985, 0.2060;
+    ( D ) 0.4029, 0.3881, 0.2090;
+    ( E ) 0.0219, 0.3601, 0.6180;
+    ( F ) 0.0009, 0.0963, 0.9027;
+    ( G ) 0.8318, 0.1679, 0.0003;
+    ( H ) 0.2482, 0.3124, 0.4394;
+    ( I ) 0.4236, 0.2638, 0.3125;
+    ( J ) 0.2450, 0.3903, 0.3647;
+    ( K ) 0.1637, 0.2837, 0.5526;
+};
+
+probability ( MvmtFeatures | Scenario ) {
+    ( A ) 0.2418, 0.5671, 0.1906, 0.0005;
+    ( B ) 0.0443, 0.1074, 0.1051, 0.7433;
+    ( C ) 0.1035, 0.3139, 0.2838, 0.2988;
+    ( D ) 0.1541, 0.3779, 0.3582, 0.1098;
+    ( E ) 0.0218, 0.0241, 0.2691, 0.6850;
+    ( F ) 0.0509, 0.0665, 0.0509, 0.8317;
+    ( G ) 0.1203, 0.2329, 0.1396, 0.5072;
+    ( H ) 0.0005, 0.6064, 0.0829, 0.3103;
+    ( I ) 0.2074, 0.0919, 0.2324, 0.4683;
+    ( J ) 0.0358, 0.0003, 0.0465, 0.9174;
+    ( K ) 0.5159, 0.3448, 0.0850, 0.0543;
+};
+
+probability ( RHRatio | Scenario ) {
+    ( A ) 0.0528, 0.5159, 0.4312;
+    ( B ) 0.1030, 0.5170, 0.3800;
+    ( C ) 0.3911, 0.1496, 0.4593;
+    ( D ) 0.1970, 0.4427, 0.3604;
+    ( E ) 0.7850, 0.0576, 0.1575;
+    ( F ) 0.0009, 0.0009, 0.9982;
+    ( G ) 0.6455, 0.0003, 0.3542;
+    ( H ) 0.0005, 0.6807, 0.3188;
+    ( I ) 0.1068, 0.6888, 0.2044;
+    ( J ) 0.4074, 0.3978, 0.1948;
+    ( K ) 0.1571, 0.4449, 0.3980;
+};
+
+probability ( SfcWndShfDis | Scenario ) {
+    ( A ) 0.6622, 0.0442, 0.0896, 0.0733, 0.0424, 0.0805, 0.0078;
+    ( B ) 0.6742, 0.0477, 0.0989, 0.0936, 0.0155, 0.0637, 0.0064;
+    ( C ) 0.0003, 0.6746, 0.1812, 0.0254, 0.0546, 0.0405, 0.0234;
+    ( D ) 0.1281, 0.0151, 0.0225, 0.0262, 0.4475, 0.2743, 0.0864;
+    ( E ) 0.0549, 0.1211, 0.0364, 0.0364, 0.2643, 0.4167, 0.0703;
+    ( F ) 0.1189, 0.1251, 0.0817, 0.0258, 0.0009, 0.5132, 0.1344;
+    ( G ) 0.0153, 0.0474, 0.0506, 0.0003, 0.3750, 0.3226, 0.1887;
+    ( H ) 0.0097, 0.1262, 0.1354, 0.3838, 0.0005, 0.2228, 0.1216;
+    ( I ) 0.0279, 0.0930, 0.4972, 0.2832, 0.0166, 0.0229, 0.0592;
+    ( J ) 0.0591, 0.0751, 0.0206, 0.0174, 0.6327, 0.1306, 0.0644;
+    ( K ) 0.0533, 0.1200, 0.0469, 0.4062, 0.1369, 0.1473, 0.0895;
+};
+
+probability ( SynForcng | Scenario ) {
+    ( A ) 0.3540, 0.2602, 0.0005, 0.3360, 0.0492;
+    ( B ) 0.0488, 0.1012, 0.0602, 0.3061, 0.4837;
+    ( C ) 0.1039, 0.2849, 0.3754, 0.0878, 0.1481;
+    ( D ) 0.3486, 0.2113, 0.1009, 0.2407, 0.0985;
+    ( E ) 0.1538, 0.1500, 0.1006, 0.1415, 0.4541;
+    ( F ) 0.1498, 0.0816, 0.0350, 0.1653, 0.5684;
+    ( G ) 0.1505, 0.1065, 0.0883, 0.2545, 0.4003;
+    ( H ) 0.2681, 0.2572, 0.2495, 0.1412, 0.0840;
+    ( I ) 0.2644, 0.2128, 0.1525, 0.1902, 0.1801;
+    ( J ) 0.0120, 0.0428, 0.0078, 0.0630, 0.8745;
+    ( K ) 0.1829, 0.1958, 0.3590, 0.1497, 0.1126;
+};
+
+probability ( TempDis | Scenario ) {
+    ( A ) 0.1338, 0.1356, 0.0978, 0.6327;
+    ( B ) 0.1421, 0.1421, 0.2475, 0.4683;
+    ( C ) 0.1218, 0.0836, 0.3436, 0.4510;
+    ( D ) 0.0991, 0.1522, 0.4114, 0.3373;
+    ( E ) 0.0450, 0.0427, 0.8179, 0.0944;
+    ( F ) 0.0436, 0.1106, 0.7626, 0.0832;
+    ( G ) 0.0282, 0.0217, 0.8545, 0.0956;
+    ( H ) 0.0465, 0.4043, 0.5072, 0.0419;
+    ( I ) 0.7989, 0.1928, 0.0004, 0.0079;
+    ( J ) 0.1040, 0.0484, 0.4120, 0.4355;
+    ( K ) 0.1859, 0.2995, 0.3108, 0.2038;
+};
+
+probability ( WindAloft | Scenario ) {
+    ( A ) 0.0005, 0.9475, 0.0024, 0.0496;
+    ( B ) 0.1925, 0.3158, 0.1804, 0.3113;
+    ( C ) 0.0467, 0.0931, 0.5683, 0.2919;
+    ( D ) 0.0335, 0.3234, 0.4167, 0.2264;
+    ( E ) 0.0765, 0.6701, 0.0187, 0.2346;
+    ( F ) 0.4882, 0.0009, 0.0009, 0.5099;
+    ( G ) 0.2366, 0.3275, 0.2676, 0.1682;
+    ( H ) 0.1758, 0.1373, 0.4326, 0.2542;
+    ( I ) 0.1832, 0.4139, 0.0962, 0.3067;
+    ( J ) 0.9575, 0.0003, 0.0003, 0.0418;
+    ( K ) 0.0319, 0.0603, 0.3295, 0.5784;
+};
+
+probability ( WindFieldMt | Scenario ) {
+    ( A ) 0.8047, 0.1953;
+    ( B ) 0.3499, 0.6501;
+    ( C ) 0.7619, 0.2381;
+    ( D ) 0.6986, 0.3014;
+    ( E ) 0.6454, 0.3546;
+    ( F ) 0.1704, 0.8296;
+    ( G ) 0.7053, 0.2947;
+    ( H ) 0.2974, 0.7026;
+    ( I ) 0.5431, 0.4569;
+    ( J ) 0.0079, 0.9921;
+    ( K ) 0.6834, 0.3166;
+};
+
+probability ( WindFieldPln | Scenario ) {
+    ( A ) 0.0693, 0.5993, 0.0186, 0.1055, 0.2068, 0.0005;
+    ( B ) 0.0822, 0.6035, 0.0238, 0.0974, 0.1930, 0.0002;
+    ( C ) 0.0880, 0.0003, 0.7585, 0.0003, 0.0003, 0.1526;
+    ( D ) 0.1036, 0.1454, 0.1957, 0.0544, 0.2867, 0.2142;
+    ( E ) 0.4423, 0.0933, 0.1532, 0.0679, 0.0525, 0.1909;
+    ( F ) 0.5622, 0.0772, 0.0070, 0.1229, 0.2297, 0.0009;
+    ( G ) 0.2477, 0.0089, 0.2925, 0.0110, 0.0291, 0.4109;
+    ( H ) 0.0325, 0.0173, 0.0417, 0.8175, 0.0906, 0.0005;
+    ( I ) 0.1792, 0.3542, 0.0366, 0.3580, 0.0654, 0.0066;
+    ( J ) 0.6098, 0.0686, 0.0708, 0.0259, 0.2010, 0.0238;
+    ( K ) 0.1011, 0.0486, 0.1124, 0.0470, 0.1938, 0.4971;
+};
+

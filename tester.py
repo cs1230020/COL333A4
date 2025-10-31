@@ -8,6 +8,20 @@ import shutil
 from pathlib import Path
 from datetime import datetime
 
+# ============================================================================
+# CONFIGURATION
+# ============================================================================
+# Specify the test case directory here
+# Options:
+#   "tccc" - looks for test cases directly in tccc/ (given/, tc1/, tc2/, etc.)
+#   "test_case_checker" - looks in test_case_checker/tc/ subdirectory
+TEST_CASE_BASE_DIR = "test_case_checker"  # Change this to your test case directory
+
+# Set to True if test cases are in a 'tc' subdirectory (e.g., test_case_checker/tc/)
+# Set to False if test cases are directly in the base directory (e.g., tccc/given, tccc/tc1)
+USE_TC_SUBDIRECTORY = True  # Change to True for test_case_checker structure
+# ============================================================================
+
 # ANSI color codes
 class Colors:
     HEADER = '\033[95m'
@@ -37,12 +51,17 @@ def print_section(title):
 
 def find_test_cases():
     """Find all test case directories."""
-    tc_dir = Path("test_case_checker/tc")
+    if USE_TC_SUBDIRECTORY:
+        tc_dir = Path(TEST_CASE_BASE_DIR) / "tc"
+    else:
+        tc_dir = Path(TEST_CASE_BASE_DIR)
+    
     if not tc_dir.exists():
-        print(f"{Colors.RED}Error: test_case_checker/tc directory not found!{Colors.ENDC}")
+        print(f"{Colors.RED}Error: {tc_dir} directory not found!{Colors.ENDC}")
         return []
     
-    test_cases = [d for d in tc_dir.iterdir() if d.is_dir()]
+    # Filter out the 'output' directory (it's not a test case)
+    test_cases = [d for d in tc_dir.iterdir() if d.is_dir() and d.name != 'output']
     return sorted(test_cases, key=lambda x: x.name)
 
 def display_test_cases(test_cases):
@@ -209,7 +228,7 @@ def run_test_case(tc_path, results):
                 result['error'] = "solved file not created"
                 print(f"{Colors.RED}✗ Output file not created: {solved_root}{Colors.ENDC}")
             else:
-                output_root = Path("test_case_checker/output")
+                output_root = Path(TEST_CASE_BASE_DIR) / "output"
                 case_output = output_root / tc_name
                 case_output.mkdir(parents=True, exist_ok=True)
 
@@ -221,6 +240,7 @@ def run_test_case(tc_path, results):
                 print(f"\n{Colors.YELLOW}Running Format Checker...{Colors.ENDC}")
                 python_cmd = get_python_command()
 
+                # Format checker is always in test_case_checker directory
                 checker_result = subprocess.run(
                     [python_cmd, 'test_case_checker/Format_Checker.py',
                      str(bif_path), str(dest_solved), str(gold_path)],
