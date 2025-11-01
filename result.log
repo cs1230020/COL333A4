@@ -1,0 +1,126 @@
+======================================================================
+BAYESIAN NETWORK TEST RESULTS
+Generated: 2025-10-31 23:38:28
+======================================================================
+
+Summary: 11/11 tests passed
+----------------------------------------------------------------------
+
+Test Case: given
+  Status: PASSED
+  Execution Time: 2.61s
+  Format Check: PASSED
+  TE Value: 0.032935
+  Total Error: 123.21
+  N (entries): 3741
+
+----------------------------------------------------------------------
+
+Test Case: tc1
+  Status: PASSED
+  Execution Time: 2.16s
+  Format Check: PASSED
+  TE Value: 0.039350
+  Total Error: 147.21
+  N (entries): 3741
+
+----------------------------------------------------------------------
+
+Test Case: tc10
+  Status: PASSED
+  Execution Time: 2.68s
+  Format Check: PASSED
+  TE Value: 0.038970
+  Total Error: 145.79
+  N (entries): 3741
+
+----------------------------------------------------------------------
+
+Test Case: tc2
+  Status: PASSED
+  Execution Time: 2.58s
+  Format Check: PASSED
+  TE Value: 0.038073
+  Total Error: 142.43
+  N (entries): 3741
+
+----------------------------------------------------------------------
+
+Test Case: tc3
+  Status: PASSED
+  Execution Time: 2.50s
+  Format Check: PASSED
+  TE Value: 0.039946
+  Total Error: 149.44
+  N (entries): 3741
+
+----------------------------------------------------------------------
+
+Test Case: tc4
+  Status: PASSED
+  Execution Time: 2.50s
+  Format Check: PASSED
+  TE Value: 0.039804
+  Total Error: 148.91
+  N (entries): 3741
+
+----------------------------------------------------------------------
+
+Test Case: tc5
+  Status: PASSED
+  Execution Time: 2.00s
+  Format Check: PASSED
+  TE Value: 0.036350
+  Total Error: 135.98
+  N (entries): 3741
+
+----------------------------------------------------------------------
+
+Test Case: tc6
+  Status: PASSED
+  Execution Time: 2.00s
+  Format Check: PASSED
+  TE Value: 0.039699
+  Total Error: 148.51
+  N (entries): 3741
+
+----------------------------------------------------------------------
+
+Test Case: tc7
+  Status: PASSED
+  Execution Time: 2.00s
+  Format Check: PASSED
+  TE Value: 0.040469
+  Total Error: 151.40
+  N (entries): 3741
+
+----------------------------------------------------------------------
+
+Test Case: tc8
+  Status: PASSED
+  Execution Time: 2.51s
+  Format Check: PASSED
+  TE Value: 0.039548
+  Total Error: 147.95
+  N (entries): 3741
+
+----------------------------------------------------------------------
+
+Test Case: tc9
+  Status: PASSED
+  Execution Time: 2.50s
+  Format Check: PASSED
+  TE Value: 0.036928
+  Total Error: 138.15
+  N (entries): 3741
+
+----------------------------------------------------------------------
+
+Overall Statistics:
+  Total Tests: 11
+  Passed: 11
+  Failed: 0
+  Average Time: 2.37s
+  Average TE: 0.038370
+  Min TE: 0.032935
+  Max TE: 0.040469

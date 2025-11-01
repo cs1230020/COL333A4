@@ -397,7 +397,7 @@ void write_network(const char* filename, network& BayesNet) {
     }
 
     outfile.close();
-    cout << "Network written to file: " << filename << endl;
+    // cout << "Network written to file: " << filename << endl;
 }
 
 

@@ -1,0 +1,460 @@
+CASE,FORMAT_STATUS,TE_VALUE,TOTAL_ERROR,ENTRY_COUNT,NOTES
+FORMAT_STATUS,PASSED
+TE_VALUE,0.086327
+TOTAL_ERROR,322.949188
+ENTRY_COUNT,3741
+WARNING,Probabilities for CombVerMo with parents ('StrongUp', 'WeakUp', 'Neutral') sum to 0.999900
+WARNING,Probabilities for CombVerMo with parents ('WeakUp', 'Down', 'StrongUp') sum to 1.000100
+WARNING,Probabilities for CombVerMo with parents ('Neutral', 'WeakUp', 'Neutral') sum to 0.999900
+WARNING,Probabilities for CombVerMo with parents ('Down', 'Neutral', 'Neutral') sum to 1.000100
+WARNING,Probabilities for CombMoisture with parents ('Neutral', 'Neutral') sum to 0.999900
+WARNING,Probabilities for AreaMoDryAir with parents ('WeakUp', 'VeryWet') sum to 0.999900
+WARNING,Probabilities for InsInMt with parents ('Clear', 'None') sum to 0.999900
+WARNING,Probabilities for CompPlFcst with parents ('None', 'None', 'Neutral', 'Clear') sum to 1.000100
+WARNING,Probabilities for CompPlFcst with parents ('Weak', 'Some', 'StrongUp', 'Cloudy') sum to 1.000100
+WARNING,Probabilities for Scenario with parents ('Jul2_Jul15',) sum to 0.999800
+WARNING,Probabilities for Scenario with parents ('Jul16_Aug10',) sum to 1.000200
+WARNING,Probabilities for ScenRelAMIns with parents ('C',) sum to 0.999800
+WARNING,Probabilities for ScenRelAMIns with parents ('E',) sum to 1.000200
+WARNING,Probabilities for ScenRelAMIns with parents ('F',) sum to 0.999900
+WARNING,Probabilities for ScenRelAMIns with parents ('G',) sum to 0.999800
+WARNING,Probabilities for ScenRelAMIns with parents ('I',) sum to 1.000100
+WARNING,Probabilities for ScenRelAMIns with parents ('J',) sum to 1.000200
+WARNING,Probabilities for InsSclInScen with parents ('LessUnstable', 'Decreasing') sum to 0.999900
+WARNING,Probabilities for ScenRel3_4 with parents ('C',) sum to 1.000200
+WARNING,Probabilities for ScenRel3_4 with parents ('F',) sum to 0.999900
+WARNING,Probabilities for ScenRel3_4 with parents ('G',) sum to 1.000200
+WARNING,Probabilities for ScenRel3_4 with parents ('H',) sum to 0.999800
+WARNING,Probabilities for CurPropConv with parents ('None', 'Weak') sum to 0.999900
+WARNING,Probabilities for ScnRelPlFcst with parents ('A',) sum to 1.000300
+WARNING,Probabilities for ScnRelPlFcst with parents ('C',) sum to 1.000400
+WARNING,Probabilities for ScnRelPlFcst with parents ('E',) sum to 0.999800
+WARNING,Probabilities for ScnRelPlFcst with parents ('F',) sum to 1.000200
+WARNING,Probabilities for ScnRelPlFcst with parents ('G',) sum to 0.999800
+WARNING,Probabilities for ScnRelPlFcst with parents ('H',) sum to 0.999600
+WARNING,Probabilities for ScnRelPlFcst with parents ('I',) sum to 0.999700
+WARNING,Probabilities for ScnRelPlFcst with parents ('K',) sum to 1.000200
+WARNING,Probabilities for Dewpoints with parents ('I',) sum to 1.000200
+WARNING,Probabilities for MeanRH with parents ('H',) sum to 0.999900
+WARNING,Probabilities for MvmtFeatures with parents ('K',) sum to 0.999900
+WARNING,Probabilities for RHRatio with parents ('J',) sum to 0.999900
+WARNING,Probabilities for SfcWndShfDis with parents ('A',) sum to 1.000200
+WARNING,Probabilities for SfcWndShfDis with parents ('H',) sum to 1.000100
+WARNING,Probabilities for SynForcng with parents ('H',) sum to 1.000200
+WARNING,Probabilities for TempDis with parents ('E',) sum to 0.999900
+WARNING,Probabilities for WindAloft with parents ('F',) sum to 0.999900
+WARNING,Probabilities for WindFieldPln with parents ('G',) sum to 0.999800
+FORMAT_STATUS,PASSED
+TE_VALUE,0.047047
+TOTAL_ERROR,176.001706
+ENTRY_COUNT,3741
+WARNING,Probabilities for CombVerMo with parents ('StrongUp', 'Neutral', 'Neutral') sum to 0.999900
+WARNING,Probabilities for CombVerMo with parents ('WeakUp', 'StronUp', 'WeakUp') sum to 0.999900
+WARNING,Probabilities for CombVerMo with parents ('WeakUp', 'WeakUp', 'WeakUp') sum to 0.999900
+WARNING,Probabilities for CombVerMo with parents ('WeakUp', 'WeakUp', 'Neutral') sum to 0.999900
+WARNING,Probabilities for CombVerMo with parents ('WeakUp', 'Neutral', 'StrongUp') sum to 0.999900
+WARNING,Probabilities for CombVerMo with parents ('Neutral', 'Neutral', 'WeakUp') sum to 0.999900
+WARNING,Probabilities for AreaMeso_ALS with parents ('WeakUp',) sum to 0.999900
+WARNING,Probabilities for CombMoisture with parents ('VeryWet', 'VeryWet') sum to 0.999900
+WARNING,Probabilities for CldShadeOth with parents ('Neutral', 'Down', 'Cloudy') sum to 0.999900
+WARNING,Probabilities for Boundaries with parents ('Weak', 'DCVZFavor', 'None') sum to 0.999900
+WARNING,Probabilities for Boundaries with parents ('Strong', 'Other', 'Weak') sum to 0.999900
+WARNING,Probabilities for CompPlFcst with parents ('Strong', 'None', 'WeakUp', 'Cloudy') sum to 1.000100
+WARNING,Probabilities for InsChange with parents ('Negative', 'IncCapDecIns') sum to 0.999900
+WARNING,Probabilities for MountainFcst with parents ('None',) sum to 0.999900
+WARNING,Probabilities for ScenRelAMIns with parents ('A',) sum to 1.000200
+WARNING,Probabilities for ScenRelAMIns with parents ('B',) sum to 0.999900
+WARNING,Probabilities for ScenRelAMIns with parents ('E',) sum to 0.999900
+WARNING,Probabilities for ScenRelAMIns with parents ('F',) sum to 0.999800
+WARNING,Probabilities for ScenRelAMIns with parents ('H',) sum to 0.999900
+WARNING,Probabilities for ScenRelAMIns with parents ('I',) sum to 0.999800
+WARNING,Probabilities for ScenRelAMIns with parents ('J',) sum to 1.000100
+WARNING,Probabilities for LIfr12ZDENSd with parents () sum to 0.999900
+WARNING,Probabilities for AMInsWliScen with parents ('G', 'N1GtLIGt_4', 'Stability') sum to 0.999900
+WARNING,Probabilities for ScenRel3_4 with parents ('B',) sum to 0.999900
+WARNING,Probabilities for ScenRel3_4 with parents ('I',) sum to 0.999800
+WARNING,Probabilities for CurPropConv with parents ('PartInhibit', 'Unfavorable') sum to 0.999900
+WARNING,Probabilities for CurPropConv with parents ('TotalInhibit', 'Unfavorable') sum to 1.000100
+WARNING,Probabilities for ScnRelPlFcst with parents ('A',) sum to 1.000400
+WARNING,Probabilities for ScnRelPlFcst with parents ('B',) sum to 0.999700
+WARNING,Probabilities for ScnRelPlFcst with parents ('C',) sum to 0.999800
+WARNING,Probabilities for ScnRelPlFcst with parents ('D',) sum to 0.999700
+WARNING,Probabilities for ScnRelPlFcst with parents ('E',) sum to 0.999900
+WARNING,Probabilities for ScnRelPlFcst with parents ('G',) sum to 1.000300
+WARNING,Probabilities for ScnRelPlFcst with parents ('H',) sum to 0.999800
+WARNING,Probabilities for ScnRelPlFcst with parents ('I',) sum to 0.999600
+WARNING,Probabilities for ScnRelPlFcst with parents ('J',) sum to 1.000300
+WARNING,Probabilities for PlainsFcst with parents ('None', 'MoreUnstable', 'Average', 'D') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('Slight', 'LessUnstable', 'LessThanAve', 'C') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('Slight', 'LessUnstable', 'Average', 'A') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('Slight', 'LessUnstable', 'MoreThanAve', 'G') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('Moderate', 'LessUnstable', 'LessThanAve', 'K') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('Moderate', 'Average', 'LessThanAve', 'C') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('Strong', 'MoreUnstable', 'LessThanAve', 'G') sum to 1.000100
+WARNING,Probabilities for Dewpoints with parents ('F',) sum to 0.999800
+WARNING,Probabilities for RHRatio with parents ('I',) sum to 0.999900
+WARNING,Probabilities for SfcWndShfDis with parents ('G',) sum to 0.999900
+FORMAT_STATUS,PASSED
+TE_VALUE,0.045956
+TOTAL_ERROR,171.922398
+ENTRY_COUNT,3741
+WARNING,Probabilities for CombVerMo with parents ('StrongUp', 'StronUp', 'Neutral') sum to 1.000100
+WARNING,Probabilities for CombVerMo with parents ('StrongUp', 'Down', 'WeakUp') sum to 0.999900
+WARNING,Probabilities for CombVerMo with parents ('WeakUp', 'WeakUp', 'StrongUp') sum to 0.999900
+WARNING,Probabilities for CombVerMo with parents ('Down', 'StronUp', 'StrongUp') sum to 0.999900
+WARNING,Probabilities for CombMoisture with parents ('VeryWet', 'VeryWet') sum to 0.999900
+WARNING,Probabilities for CombMoisture with parents ('Wet', 'Wet') sum to 0.999900
+WARNING,Probabilities for CompPlFcst with parents ('Weak', 'None', 'Down', 'PC') sum to 0.999900
+WARNING,Probabilities for CompPlFcst with parents ('Weak', 'Marked', 'StrongUp', 'PC') sum to 1.000100
+WARNING,Probabilities for Scenario with parents ('Jul2_Jul15',) sum to 1.000200
+WARNING,Probabilities for ScenRelAMIns with parents ('A',) sum to 1.000200
+WARNING,Probabilities for ScenRelAMIns with parents ('B',) sum to 0.999800
+WARNING,Probabilities for ScenRelAMIns with parents ('E',) sum to 0.999900
+WARNING,Probabilities for ScenRelAMIns with parents ('G',) sum to 1.000200
+WARNING,Probabilities for ScenRelAMIns with parents ('I',) sum to 1.000200
+WARNING,Probabilities for AMInsWliScen with parents ('H', 'LIGt0', 'Neutral') sum to 0.999900
+WARNING,Probabilities for InsSclInScen with parents ('LessUnstable', 'Increasing') sum to 1.000100
+WARNING,Probabilities for ScenRel3_4 with parents ('B',) sum to 0.999900
+WARNING,Probabilities for ScenRel3_4 with parents ('E',) sum to 0.999900
+WARNING,Probabilities for ScenRel3_4 with parents ('I',) sum to 1.000200
+WARNING,Probabilities for CurPropConv with parents ('PartInhibit', 'Moderate') sum to 1.000100
+WARNING,Probabilities for CurPropConv with parents ('TotalInhibit', 'Moderate') sum to 1.000100
+WARNING,Probabilities for ScnRelPlFcst with parents ('A',) sum to 0.999800
+WARNING,Probabilities for ScnRelPlFcst with parents ('B',) sum to 0.999600
+WARNING,Probabilities for ScnRelPlFcst with parents ('C',) sum to 1.000300
+WARNING,Probabilities for ScnRelPlFcst with parents ('D',) sum to 0.999700
+WARNING,Probabilities for ScnRelPlFcst with parents ('E',) sum to 0.999700
+WARNING,Probabilities for ScnRelPlFcst with parents ('F',) sum to 1.000200
+WARNING,Probabilities for ScnRelPlFcst with parents ('G',) sum to 1.000300
+WARNING,Probabilities for ScnRelPlFcst with parents ('H',) sum to 1.000200
+WARNING,Probabilities for ScnRelPlFcst with parents ('I',) sum to 1.000500
+WARNING,Probabilities for ScnRelPlFcst with parents ('J',) sum to 0.999700
+WARNING,Probabilities for ScnRelPlFcst with parents ('K',) sum to 0.999800
+WARNING,Probabilities for PlainsFcst with parents ('None', 'LessUnstable', 'LessThanAve', 'J') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('None', 'LessUnstable', 'MoreThanAve', 'B') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('None', 'Average', 'MoreThanAve', 'H') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('Slight', 'Average', 'LessThanAve', 'E') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('Slight', 'MoreUnstable', 'MoreThanAve', 'E') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('Moderate', 'Average', 'LessThanAve', 'B') sum to 1.000100
+WARNING,Probabilities for PlainsFcst with parents ('Strong', 'LessUnstable', 'LessThanAve', 'A') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('Strong', 'LessUnstable', 'MoreThanAve', 'A') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('Strong', 'LessUnstable', 'MoreThanAve', 'B') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('Strong', 'MoreUnstable', 'MoreThanAve', 'K') sum to 0.999900
+WARNING,Probabilities for R5Fcst with parents ('SIG', 'XNIL') sum to 0.999900
+WARNING,Probabilities for MeanRH with parents ('F',) sum to 0.999900
+WARNING,Probabilities for SfcWndShfDis with parents ('H',) sum to 0.999900
+WARNING,Probabilities for SynForcng with parents ('G',) sum to 1.000200
+WARNING,Probabilities for WindFieldPln with parents ('A',) sum to 1.000100
+FORMAT_STATUS,PASSED
+TE_VALUE,0.032500
+TOTAL_ERROR,121.583570
+ENTRY_COUNT,3741
+WARNING,Probabilities for CombVerMo with parents ('StrongUp', 'StronUp', 'StrongUp') sum to 0.999900
+WARNING,Probabilities for CombVerMo with parents ('StrongUp', 'Neutral', 'Neutral') sum to 0.999900
+WARNING,Probabilities for CombVerMo with parents ('WeakUp', 'WeakUp', 'WeakUp') sum to 0.999900
+WARNING,Probabilities for CombVerMo with parents ('Neutral', 'Neutral', 'Neutral') sum to 0.999900
+WARNING,Probabilities for CombMoisture with parents ('VeryWet', 'Neutral') sum to 0.999900
+WARNING,Probabilities for CldShadeOth with parents ('VeryWet', 'WeakUp', 'Cloudy') sum to 0.999900
+WARNING,Probabilities for CldShadeOth with parents ('VeryWet', 'Down', 'Cloudy') sum to 0.999900
+WARNING,Probabilities for CldShadeOth with parents ('Wet', 'WeakUp', 'Cloudy') sum to 0.999900
+WARNING,Probabilities for CldShadeOth with parents ('Wet', 'Down', 'Cloudy') sum to 0.999900
+WARNING,Probabilities for CldShadeOth with parents ('Neutral', 'Neutral', 'Cloudy') sum to 0.999900
+WARNING,Probabilities for Boundaries with parents ('None', 'DCVZFavor', 'None') sum to 0.999900
+WARNING,Probabilities for CompPlFcst with parents ('None', 'None', 'Down', 'PC') sum to 0.999900
+WARNING,Probabilities for Scenario with parents ('Aug11_Aug20',) sum to 1.000100
+WARNING,Probabilities for ScenRelAMIns with parents ('A',) sum to 1.000100
+WARNING,Probabilities for ScenRelAMIns with parents ('B',) sum to 1.000200
+WARNING,Probabilities for ScenRelAMIns with parents ('C',) sum to 0.999800
+WARNING,Probabilities for ScenRelAMIns with parents ('D',) sum to 0.999900
+WARNING,Probabilities for ScenRelAMIns with parents ('E',) sum to 0.999800
+WARNING,Probabilities for ScenRelAMIns with parents ('G',) sum to 1.000200
+WARNING,Probabilities for ScenRelAMIns with parents ('I',) sum to 0.999800
+WARNING,Probabilities for ScenRelAMIns with parents ('J',) sum to 0.999900
+WARNING,Probabilities for ScenRelAMIns with parents ('K',) sum to 1.000200
+WARNING,Probabilities for AMInsWliScen with parents ('ABI', 'LILt_8', 'Instability') sum to 0.999900
+WARNING,Probabilities for AMInsWliScen with parents ('K', 'LIGt0', 'Neutral') sum to 0.999900
+WARNING,Probabilities for InsSclInScen with parents ('LessUnstable', 'Decreasing') sum to 0.999900
+WARNING,Probabilities for ScenRel3_4 with parents ('A',) sum to 1.000100
+WARNING,Probabilities for ScenRel3_4 with parents ('B',) sum to 1.000200
+WARNING,Probabilities for ScenRel3_4 with parents ('C',) sum to 0.999800
+WARNING,Probabilities for ScenRel3_4 with parents ('D',) sum to 0.999900
+WARNING,Probabilities for ScenRel3_4 with parents ('E',) sum to 0.999800
+WARNING,Probabilities for ScenRel3_4 with parents ('G',) sum to 1.000200
+WARNING,Probabilities for ScenRel3_4 with parents ('I',) sum to 0.999800
+WARNING,Probabilities for ScenRel3_4 with parents ('K',) sum to 1.000200
+WARNING,Probabilities for CurPropConv with parents ('None', 'Weak') sum to 0.999900
+WARNING,Probabilities for CurPropConv with parents ('Stifling', 'Unfavorable') sum to 0.999900
+WARNING,Probabilities for ScnRelPlFcst with parents ('A',) sum to 1.000300
+WARNING,Probabilities for ScnRelPlFcst with parents ('B',) sum to 1.000500
+WARNING,Probabilities for ScnRelPlFcst with parents ('C',) sum to 0.999600
+WARNING,Probabilities for ScnRelPlFcst with parents ('D',) sum to 0.999800
+WARNING,Probabilities for ScnRelPlFcst with parents ('E',) sum to 0.999500
+WARNING,Probabilities for ScnRelPlFcst with parents ('G',) sum to 1.000400
+WARNING,Probabilities for ScnRelPlFcst with parents ('I',) sum to 0.999600
+WARNING,Probabilities for ScnRelPlFcst with parents ('J',) sum to 0.999800
+WARNING,Probabilities for ScnRelPlFcst with parents ('K',) sum to 1.000400
+WARNING,Probabilities for PlainsFcst with parents ('None', 'LessUnstable', 'Average', 'J') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('Slight', 'LessUnstable', 'Average', 'D') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('Slight', 'LessUnstable', 'Average', 'G') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('Slight', 'Average', 'LessThanAve', 'F') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('Slight', 'Average', 'MoreThanAve', 'F') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('Slight', 'MoreUnstable', 'MoreThanAve', 'F') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('Moderate', 'LessUnstable', 'MoreThanAve', 'G') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('Moderate', 'LessUnstable', 'MoreThanAve', 'I') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('Moderate', 'Average', 'LessThanAve', 'I') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('Moderate', 'MoreUnstable', 'LessThanAve', 'E') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('Moderate', 'MoreUnstable', 'LessThanAve', 'G') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('Moderate', 'MoreUnstable', 'Average', 'B') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('Strong', 'MoreUnstable', 'Average', 'E') sum to 1.000100
+WARNING,Probabilities for N34StarFcst with parents ('HI', 'SIG') sum to 0.999900
+WARNING,Probabilities for R5Fcst with parents ('SIG', 'SIG') sum to 0.999900
+WARNING,Probabilities for Dewpoints with parents ('D',) sum to 0.999900
+WARNING,Probabilities for LowLLapse with parents ('F',) sum to 1.000100
+WARNING,Probabilities for SfcWndShfDis with parents ('A',) sum to 0.999900
+WARNING,Probabilities for SynForcng with parents ('D',) sum to 0.999900
+WARNING,Probabilities for SynForcng with parents ('H',) sum to 1.000100
+WARNING,Probabilities for WindAloft with parents ('E',) sum to 0.999900
+WARNING,Probabilities for WindFieldPln with parents ('C',) sum to 0.999800
+WARNING,Probabilities for WindFieldPln with parents ('D',) sum to 1.000100
+FORMAT_STATUS,PASSED
+TE_VALUE,0.023762
+TOTAL_ERROR,88.895216
+ENTRY_COUNT,3741
+WARNING,Probabilities for AreaMoDryAir with parents ('Neutral', 'VeryWet') sum to 0.999900
+WARNING,Probabilities for CldShadeOth with parents ('Wet', 'StrongUp', 'PC') sum to 0.999900
+WARNING,Probabilities for CompPlFcst with parents ('Weak', 'None', 'Neutral', 'PC') sum to 0.999900
+WARNING,Probabilities for CompPlFcst with parents ('Weak', 'None', 'Down', 'Clear') sum to 0.999900
+WARNING,Probabilities for CompPlFcst with parents ('Weak', 'Some', 'WeakUp', 'Cloudy') sum to 1.000100
+WARNING,Probabilities for CompPlFcst with parents ('Strong', 'Marked', 'Neutral', 'PC') sum to 0.999900
+WARNING,Probabilities for InsChange with parents ('Negative', 'IncCapDecIns') sum to 1.000100
+WARNING,Probabilities for ScenRelAMIns with parents ('A',) sum to 0.999900
+WARNING,Probabilities for ScenRelAMIns with parents ('C',) sum to 0.999900
+WARNING,Probabilities for ScenRelAMIns with parents ('D',) sum to 0.999800
+WARNING,Probabilities for ScenRelAMIns with parents ('F',) sum to 0.999800
+WARNING,Probabilities for ScenRelAMIns with parents ('G',) sum to 0.999900
+WARNING,Probabilities for ScenRelAMIns with parents ('I',) sum to 1.000200
+WARNING,Probabilities for ScenRelAMIns with parents ('J',) sum to 0.999900
+WARNING,Probabilities for AMDewptCalPl with parents () sum to 0.999900
+WARNING,Probabilities for ScenRel3_4 with parents ('A',) sum to 0.999900
+WARNING,Probabilities for ScenRel3_4 with parents ('D',) sum to 0.999800
+WARNING,Probabilities for ScenRel3_4 with parents ('F',) sum to 0.999900
+WARNING,Probabilities for ScenRel3_4 with parents ('I',) sum to 1.000200
+WARNING,Probabilities for CurPropConv with parents ('PartInhibit', 'Unfavorable') sum to 0.999900
+WARNING,Probabilities for ScnRelPlFcst with parents ('A',) sum to 0.999800
+WARNING,Probabilities for ScnRelPlFcst with parents ('C',) sum to 0.999800
+WARNING,Probabilities for ScnRelPlFcst with parents ('D',) sum to 0.999500
+WARNING,Probabilities for ScnRelPlFcst with parents ('F',) sum to 0.999700
+WARNING,Probabilities for ScnRelPlFcst with parents ('G',) sum to 0.999800
+WARNING,Probabilities for ScnRelPlFcst with parents ('I',) sum to 1.000500
+WARNING,Probabilities for ScnRelPlFcst with parents ('J',) sum to 0.999800
+WARNING,Probabilities for PlainsFcst with parents ('None', 'Average', 'MoreThanAve', 'F') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('Slight', 'LessUnstable', 'LessThanAve', 'E') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('Slight', 'LessUnstable', 'LessThanAve', 'I') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('Moderate', 'LessUnstable', 'Average', 'C') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('Moderate', 'MoreUnstable', 'LessThanAve', 'A') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('Moderate', 'MoreUnstable', 'LessThanAve', 'F') sum to 1.000100
+WARNING,Probabilities for PlainsFcst with parents ('Strong', 'Average', 'Average', 'B') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('Strong', 'Average', 'Average', 'D') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('Strong', 'MoreUnstable', 'Average', 'C') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('Strong', 'MoreUnstable', 'Average', 'K') sum to 1.000100
+WARNING,Probabilities for Dewpoints with parents ('F',) sum to 0.999800
+WARNING,Probabilities for MeanRH with parents ('F',) sum to 0.999900
+WARNING,Probabilities for TempDis with parents ('A',) sum to 0.999900
+WARNING,Probabilities for WindAloft with parents ('F',) sum to 0.999900
+FORMAT_STATUS,PASSED
+TE_VALUE,0.023574
+TOTAL_ERROR,88.191486
+ENTRY_COUNT,3741
+WARNING,Probabilities for CombVerMo with parents ('StrongUp', 'WeakUp', 'Neutral') sum to 0.999900
+WARNING,Probabilities for CombVerMo with parents ('WeakUp', 'WeakUp', 'WeakUp') sum to 0.999900
+WARNING,Probabilities for CombVerMo with parents ('Down', 'WeakUp', 'Down') sum to 0.999900
+WARNING,Probabilities for CombVerMo with parents ('Down', 'Neutral', 'StrongUp') sum to 0.999900
+WARNING,Probabilities for Scenario with parents ('Aug11_Aug20',) sum to 0.999800
+WARNING,Probabilities for ScenRelAMIns with parents ('B',) sum to 0.999900
+WARNING,Probabilities for ScenRelAMIns with parents ('C',) sum to 1.000200
+WARNING,Probabilities for ScenRelAMIns with parents ('E',) sum to 0.999900
+WARNING,Probabilities for ScenRelAMIns with parents ('F',) sum to 0.999800
+WARNING,Probabilities for ScenRelAMIns with parents ('G',) sum to 1.000200
+WARNING,Probabilities for ScenRelAMIns with parents ('H',) sum to 0.999800
+WARNING,Probabilities for ScenRelAMIns with parents ('J',) sum to 1.000200
+WARNING,Probabilities for ScenRelAMIns with parents ('K',) sum to 0.999900
+WARNING,Probabilities for ScenRel3_4 with parents ('F',) sum to 0.999800
+WARNING,Probabilities for ScenRel3_4 with parents ('G',) sum to 1.000200
+WARNING,Probabilities for ScenRel3_4 with parents ('H',) sum to 0.999800
+WARNING,Probabilities for ScenRel3_4 with parents ('J',) sum to 1.000200
+WARNING,Probabilities for ScnRelPlFcst with parents ('A',) sum to 1.000200
+WARNING,Probabilities for ScnRelPlFcst with parents ('B',) sum to 0.999800
+WARNING,Probabilities for ScnRelPlFcst with parents ('C',) sum to 1.000300
+WARNING,Probabilities for ScnRelPlFcst with parents ('E',) sum to 0.999800
+WARNING,Probabilities for ScnRelPlFcst with parents ('F',) sum to 0.999500
+WARNING,Probabilities for ScnRelPlFcst with parents ('G',) sum to 1.000400
+WARNING,Probabilities for ScnRelPlFcst with parents ('H',) sum to 0.999600
+WARNING,Probabilities for ScnRelPlFcst with parents ('J',) sum to 1.000500
+WARNING,Probabilities for ScnRelPlFcst with parents ('K',) sum to 0.999700
+WARNING,Probabilities for PlainsFcst with parents ('None', 'Average', 'MoreThanAve', 'A') sum to 1.000100
+WARNING,Probabilities for PlainsFcst with parents ('None', 'MoreUnstable', 'MoreThanAve', 'G') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('Slight', 'LessUnstable', 'LessThanAve', 'K') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('Slight', 'LessUnstable', 'MoreThanAve', 'G') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('Slight', 'Average', 'MoreThanAve', 'E') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('Slight', 'MoreUnstable', 'LessThanAve', 'K') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('Moderate', 'Average', 'LessThanAve', 'K') sum to 1.000100
+WARNING,Probabilities for PlainsFcst with parents ('Moderate', 'MoreUnstable', 'MoreThanAve', 'G') sum to 1.000100
+WARNING,Probabilities for PlainsFcst with parents ('Strong', 'LessUnstable', 'Average', 'I') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('Strong', 'Average', 'LessThanAve', 'E') sum to 1.000100
+WARNING,Probabilities for Dewpoints with parents ('F',) sum to 0.999700
+WARNING,Probabilities for Dewpoints with parents ('J',) sum to 1.000100
+WARNING,Probabilities for MeanRH with parents ('F',) sum to 0.999900
+WARNING,Probabilities for SfcWndShfDis with parents ('E',) sum to 1.000200
+WARNING,Probabilities for SynForcng with parents ('H',) sum to 0.999900
+WARNING,Probabilities for TempDis with parents ('K',) sum to 0.999900
+FORMAT_STATUS,PASSED
+TE_VALUE,0.026734
+TOTAL_ERROR,100.011772
+ENTRY_COUNT,3741
+WARNING,Probabilities for CombMoisture with parents ('Neutral', 'VeryWet') sum to 0.999900
+WARNING,Probabilities for CombMoisture with parents ('Neutral', 'Neutral') sum to 0.999900
+WARNING,Probabilities for CldShadeOth with parents ('Neutral', 'Down', 'Cloudy') sum to 1.000100
+WARNING,Probabilities for InsInMt with parents ('Cloudy', 'None') sum to 0.999900
+WARNING,Probabilities for OutflowFrMt with parents ('None', 'StrongWest') sum to 0.999900
+WARNING,Probabilities for OutflowFrMt with parents ('None', 'Westerly') sum to 0.999900
+WARNING,Probabilities for Boundaries with parents ('Strong', 'Other', 'None') sum to 1.000100
+WARNING,Probabilities for CldShadeConv with parents ('None', 'StrongWest') sum to 0.999900
+WARNING,Probabilities for CldShadeConv with parents ('None', 'Westerly') sum to 0.999900
+WARNING,Probabilities for CompPlFcst with parents ('None', 'Marked', 'StrongUp', 'Clear') sum to 0.999900
+WARNING,Probabilities for CompPlFcst with parents ('Strong', 'Marked', 'Down', 'Clear') sum to 1.000100
+WARNING,Probabilities for Scenario with parents ('Jul2_Jul15',) sum to 0.999800
+WARNING,Probabilities for ScenRelAMIns with parents ('C',) sum to 0.999900
+WARNING,Probabilities for ScenRelAMIns with parents ('E',) sum to 1.000200
+WARNING,Probabilities for ScenRelAMIns with parents ('F',) sum to 0.999800
+WARNING,Probabilities for ScenRelAMIns with parents ('G',) sum to 0.999800
+WARNING,Probabilities for ScenRelAMIns with parents ('H',) sum to 0.999800
+WARNING,Probabilities for ScenRelAMIns with parents ('J',) sum to 0.999900
+WARNING,Probabilities for AMInsWliScen with parents ('F', 'LIGt0', 'Stability') sum to 0.999900
+WARNING,Probabilities for ScenRel3_4 with parents ('C',) sum to 0.999900
+WARNING,Probabilities for ScenRel3_4 with parents ('F',) sum to 0.999800
+WARNING,Probabilities for ScenRel3_4 with parents ('G',) sum to 0.999800
+WARNING,Probabilities for ScenRel3_4 with parents ('H',) sum to 0.999800
+WARNING,Probabilities for CurPropConv with parents ('Stifling', 'Moderate') sum to 0.999900
+WARNING,Probabilities for CurPropConv with parents ('TotalInhibit', 'Weak') sum to 0.999900
+WARNING,Probabilities for ScnRelPlFcst with parents ('B',) sum to 1.000300
+WARNING,Probabilities for ScnRelPlFcst with parents ('C',) sum to 0.999800
+WARNING,Probabilities for ScnRelPlFcst with parents ('D',) sum to 1.000200
+WARNING,Probabilities for ScnRelPlFcst with parents ('E',) sum to 1.000300
+WARNING,Probabilities for ScnRelPlFcst with parents ('F',) sum to 0.999500
+WARNING,Probabilities for ScnRelPlFcst with parents ('G',) sum to 0.999600
+WARNING,Probabilities for ScnRelPlFcst with parents ('H',) sum to 0.999600
+WARNING,Probabilities for ScnRelPlFcst with parents ('J',) sum to 0.999800
+WARNING,Probabilities for ScnRelPlFcst with parents ('K',) sum to 1.000200
+WARNING,Probabilities for PlainsFcst with parents ('None', 'LessUnstable', 'LessThanAve', 'D') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('None', 'Average', 'LessThanAve', 'J') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('None', 'MoreUnstable', 'LessThanAve', 'I') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('None', 'MoreUnstable', 'MoreThanAve', 'G') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('Slight', 'LessUnstable', 'Average', 'A') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('Slight', 'MoreUnstable', 'MoreThanAve', 'H') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('Moderate', 'LessUnstable', 'LessThanAve', 'G') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('Moderate', 'Average', 'MoreThanAve', 'G') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('Moderate', 'Average', 'MoreThanAve', 'H') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('Moderate', 'MoreUnstable', 'MoreThanAve', 'H') sum to 1.000100
+WARNING,Probabilities for PlainsFcst with parents ('Moderate', 'MoreUnstable', 'MoreThanAve', 'J') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('Strong', 'LessUnstable', 'MoreThanAve', 'H') sum to 1.000100
+WARNING,Probabilities for Dewpoints with parents ('D',) sum to 0.999900
+WARNING,Probabilities for Dewpoints with parents ('F',) sum to 1.000300
+WARNING,Probabilities for SfcWndShfDis with parents ('H',) sum to 0.999800
+FORMAT_STATUS,PASSED
+TE_VALUE,0.015064
+TOTAL_ERROR,56.355884
+ENTRY_COUNT,3741
+WARNING,Probabilities for SubjVertMo with parents () sum to 0.999900
+WARNING,Probabilities for CombVerMo with parents ('StrongUp', 'StronUp', 'WeakUp') sum to 0.999900
+WARNING,Probabilities for CombVerMo with parents ('StrongUp', 'Down', 'Down') sum to 1.000100
+WARNING,Probabilities for CombVerMo with parents ('WeakUp', 'StronUp', 'StrongUp') sum to 0.999900
+WARNING,Probabilities for CombMoisture with parents ('Wet', 'Wet') sum to 0.999900
+WARNING,Probabilities for AreaMoDryAir with parents ('Neutral', 'Neutral') sum to 0.999900
+WARNING,Probabilities for CldShadeOth with parents ('Neutral', 'Neutral', 'Cloudy') sum to 1.000100
+WARNING,Probabilities for CompPlFcst with parents ('None', 'None', 'Down', 'PC') sum to 0.999900
+WARNING,Probabilities for Scenario with parents ('Jul2_Jul15',) sum to 0.999900
+WARNING,Probabilities for ScenRelAMIns with parents ('A',) sum to 0.999800
+WARNING,Probabilities for ScenRelAMIns with parents ('D',) sum to 0.999800
+WARNING,Probabilities for ScenRelAMIns with parents ('H',) sum to 0.999800
+WARNING,Probabilities for ScenRelAMIns with parents ('I',) sum to 0.999800
+WARNING,Probabilities for ScenRel3_4 with parents ('A',) sum to 0.999800
+WARNING,Probabilities for ScenRel3_4 with parents ('H',) sum to 0.999800
+WARNING,Probabilities for ScnRelPlFcst with parents ('A',) sum to 0.999500
+WARNING,Probabilities for ScnRelPlFcst with parents ('B',) sum to 0.999800
+WARNING,Probabilities for ScnRelPlFcst with parents ('C',) sum to 0.999700
+WARNING,Probabilities for ScnRelPlFcst with parents ('D',) sum to 0.999700
+WARNING,Probabilities for ScnRelPlFcst with parents ('E',) sum to 0.999800
+WARNING,Probabilities for ScnRelPlFcst with parents ('F',) sum to 1.000200
+WARNING,Probabilities for ScnRelPlFcst with parents ('G',) sum to 0.999700
+WARNING,Probabilities for ScnRelPlFcst with parents ('H',) sum to 0.999600
+WARNING,Probabilities for ScnRelPlFcst with parents ('I',) sum to 0.999600
+WARNING,Probabilities for ScnRelPlFcst with parents ('J',) sum to 0.999700
+WARNING,Probabilities for ScnRelPlFcst with parents ('K',) sum to 0.999800
+WARNING,Probabilities for PlainsFcst with parents ('Slight', 'MoreUnstable', 'LessThanAve', 'H') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('Moderate', 'LessUnstable', 'MoreThanAve', 'J') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('Moderate', 'Average', 'LessThanAve', 'B') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('Moderate', 'Average', 'Average', 'A') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('Moderate', 'Average', 'Average', 'I') sum to 1.000100
+WARNING,Probabilities for PlainsFcst with parents ('Moderate', 'Average', 'Average', 'J') sum to 1.000100
+WARNING,Probabilities for SynForcng with parents ('H',) sum to 0.999900
+WARNING,Probabilities for TempDis with parents ('A',) sum to 1.000100
+WARNING,Probabilities for WindAloft with parents ('A',) sum to 0.999900
+WARNING,Probabilities for WindFieldPln with parents ('B',) sum to 0.999900
+WARNING,Probabilities for WindFieldPln with parents ('D',) sum to 0.999800
+FORMAT_STATUS,PASSED
+TE_VALUE,0.015950
+TOTAL_ERROR,59.669540
+ENTRY_COUNT,3741
+WARNING,Probabilities for Scenario with parents ('Aug11_Aug20',) sum to 0.999900
+WARNING,Probabilities for ScenRelAMIns with parents ('A',) sum to 0.999800
+WARNING,Probabilities for ScenRelAMIns with parents ('F',) sum to 1.000200
+WARNING,Probabilities for ScenRelAMIns with parents ('H',) sum to 0.999800
+WARNING,Probabilities for LatestCIN with parents () sum to 1.000100
+WARNING,Probabilities for CurPropConv with parents ('TotalInhibit', 'Unfavorable') sum to 0.999900
+WARNING,Probabilities for ScnRelPlFcst with parents ('A',) sum to 0.999700
+WARNING,Probabilities for ScnRelPlFcst with parents ('B',) sum to 0.999800
+WARNING,Probabilities for ScnRelPlFcst with parents ('C',) sum to 0.999800
+WARNING,Probabilities for ScnRelPlFcst with parents ('D',) sum to 0.999700
+WARNING,Probabilities for ScnRelPlFcst with parents ('E',) sum to 0.999800
+WARNING,Probabilities for ScnRelPlFcst with parents ('F',) sum to 1.000400
+WARNING,Probabilities for ScnRelPlFcst with parents ('G',) sum to 0.999800
+WARNING,Probabilities for ScnRelPlFcst with parents ('H',) sum to 0.999700
+WARNING,Probabilities for ScnRelPlFcst with parents ('I',) sum to 0.999700
+WARNING,Probabilities for ScnRelPlFcst with parents ('J',) sum to 0.999800
+WARNING,Probabilities for ScnRelPlFcst with parents ('K',) sum to 0.999800
+WARNING,Probabilities for PlainsFcst with parents ('None', 'LessUnstable', 'MoreThanAve', 'I') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('Slight', 'LessUnstable', 'MoreThanAve', 'E') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('Slight', 'Average', 'Average', 'K') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('Moderate', 'MoreUnstable', 'LessThanAve', 'G') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('Moderate', 'MoreUnstable', 'LessThanAve', 'J') sum to 0.999900
+WARNING,Probabilities for Dewpoints with parents ('F',) sum to 1.000200
+WARNING,Probabilities for Dewpoints with parents ('H',) sum to 0.999800
+WARNING,Probabilities for LowLLapse with parents ('I',) sum to 0.999900
+WARNING,Probabilities for RHRatio with parents ('C',) sum to 1.000100
+WARNING,Probabilities for SfcWndShfDis with parents ('A',) sum to 0.999800
+WARNING,Probabilities for SfcWndShfDis with parents ('C',) sum to 0.999900
+WARNING,Probabilities for TempDis with parents ('I',) sum to 0.999900
+WARNING,Probabilities for WindAloft with parents ('A',) sum to 0.999900
+WARNING,Probabilities for WindAloft with parents ('J',) sum to 0.999900
+FORMAT_STATUS,PASSED
+TE_VALUE,0.010302
+TOTAL_ERROR,38.538002
+ENTRY_COUNT,3741
+WARNING,Probabilities for CldShadeOth with parents ('Neutral', 'Neutral', 'Cloudy') sum to 0.999900
+WARNING,Probabilities for CldShadeOth with parents ('Neutral', 'Down', 'Clear') sum to 0.999900
+WARNING,Probabilities for Boundaries with parents ('None', 'StrongWest', 'None') sum to 0.999900
+WARNING,Probabilities for CompPlFcst with parents ('None', 'Marked', 'WeakUp', 'Cloudy') sum to 0.999900
+WARNING,Probabilities for CompPlFcst with parents ('Weak', 'None', 'StrongUp', 'Cloudy') sum to 1.000100
+WARNING,Probabilities for InsChange with parents ('Negative', 'DecCapIncIns') sum to 0.999900
+WARNING,Probabilities for Scenario with parents ('Jul2_Jul15',) sum to 0.999900
+WARNING,Probabilities for ScenRelAMIns with parents ('F',) sum to 0.999800
+WARNING,Probabilities for ScnRelPlFcst with parents ('A',) sum to 0.999800
+WARNING,Probabilities for ScnRelPlFcst with parents ('F',) sum to 0.999700
+WARNING,Probabilities for ScnRelPlFcst with parents ('H',) sum to 0.999800
+WARNING,Probabilities for PlainsFcst with parents ('Slight', 'Average', 'MoreThanAve', 'D') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('Moderate', 'LessUnstable', 'LessThanAve', 'H') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('Moderate', 'Average', 'Average', 'K') sum to 0.999900
+WARNING,Probabilities for PlainsFcst with parents ('Strong', 'Average', 'Average', 'K') sum to 0.999900
+WARNING,Probabilities for Dewpoints with parents ('F',) sum to 0.999900
+WARNING,Probabilities for Dewpoints with parents ('J',) sum to 0.999900
+WARNING,Probabilities for MidLLapse with parents ('F',) sum to 0.999900

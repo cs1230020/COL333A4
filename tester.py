@@ -19,7 +19,7 @@ TEST_CASE_BASE_DIR = "test_case_checker"  # Change this to your test case direct
 
 # Set to True if test cases are in a 'tc' subdirectory (e.g., test_case_checker/tc/)
 # Set to False if test cases are directly in the base directory (e.g., tccc/given, tccc/tc1)
-USE_TC_SUBDIRECTORY = True  # Change to True for test_case_checker structure
+USE_TC_SUBDIRECTORY=  True  # Change to True for test_case_checker structure
 # ============================================================================
 
 # ANSI color codes
